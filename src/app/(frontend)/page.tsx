@@ -24,6 +24,15 @@ const experienceCards = [
 
 const fallbackReview: ContentItem = { legacyId: -1, kind: 'reviews', title: 'Alexandra', slug: 'alexandra', excerpt: 'Úžasný pobyt v malebné krajině Bílých Karpat, ubytování i domluva parádní.', html: '', featuredImage: null, terms: [], meta: { homepage: '1', source: 'Airbnb' } }
 
+// Which cabin each homepage review belongs to on the old site (Pods
+// relationship, partly missing from the imported content). Keyed by legacy ID.
+const AZZY = 'horska-chata-azzy', DREVENICE = 'drevenice-u-azzyho', AZZYNKA = 'utulna-chata-azzynka'
+const reviewCabinSlug: Record<number, string> = {
+  2095: AZZY, 2098: AZZY, 2125: AZZY, 2127: AZZY, 2128: AZZY, 2129: AZZY, 2131: AZZY, 2133: AZZY, 2135: AZZY, 2137: AZZY, 2140: AZZY,
+  2114: DREVENICE, 2116: DREVENICE, 2122: DREVENICE, 2123: DREVENICE,
+  1939: AZZYNKA, 1941: AZZYNKA, 1945: AZZYNKA, 1947: AZZYNKA, 1949: AZZYNKA, 2100: AZZYNKA, 2108: AZZYNKA,
+}
+
 export const dynamic = 'force-dynamic'
 
 async function loadHomepageContent() {
@@ -45,7 +54,10 @@ export default async function Home() {
   // link to the cabin each review belongs to.
   const displayedReviews = reviews.filter((review) => review.meta.homepage === '1').sort((a, b) => a.title.localeCompare(b.title, 'cs'))
   const cabinForReview = (review: ContentItem) => {
+    const slug = reviewCabinSlug[review.legacyId]
     const cabin = cabins.find((item) => (item.meta.reviews || '').split(',').includes(String(review.legacyId)))
+      || cabins.find((item) => item.slug === slug)
+      || (slug ? displayedCabins.find((item) => item.slug === slug) : undefined)
     return cabin ? { title: cabin.title, href: `/ubytovani/${cabin.slug}/` } : { title: 'Ubytování Na Valachy', href: '/ubytovani/' }
   }
   const reviewItems = displayedReviews.length ? displayedReviews : [fallbackReview]
