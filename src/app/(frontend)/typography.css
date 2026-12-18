@@ -106,3 +106,17 @@ strong,b{font-weight:600}
   .cabin-detail-page .calendar-grid>*{min-width:0;padding:8px 2px}
   .cabin-detail-page .calendar-legend{font-size:13px}
 }
+
+/* Header: same as the old WordPress theme (navalachy/assets/style.less, .site-header).
+   Overrides the generic nav rules in style.css (uppercase, letter-spacing, 13px). */
+.site-header > .contentwrap{max-width:1300px}
+.site-header .header-left img{width:260px;max-width:100%;height:calc(var(--header-height) - 2 * var(--header-space));object-fit:contain;object-position:left center}
+.site-header .main-navigation{gap:0;font-size:18px;font-weight:400;letter-spacing:normal;text-transform:none}
+.site-header .main-navigation ul{gap:0}
+.site-header .main-navigation-mobile{letter-spacing:normal;text-transform:none}
+.site-header .main-navigation a{font-size:18px;line-height:24px}
+@media (max-width:800px){
+  :root{--header-height:60px;--header-space:10px}
+  .site-header > .contentwrap{padding-inline:0 15px}
+  .site-header .header-left img{width:208px}
+}
