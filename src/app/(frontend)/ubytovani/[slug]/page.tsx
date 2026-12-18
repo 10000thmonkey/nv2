@@ -8,6 +8,7 @@ import CabinDetailModal from './CabinDetailModal'
 import { roomGalleries } from '@/data/room-galleries'
 import { cabinGalleries } from '@/data/cabin-galleries'
 import { cabinReviewIds } from '@/data/legacy-reviews'
+import { imageOrientations } from '@/data/image-orientations'
 import PricingModal from './PricingModal'
 import HostInfo from './HostInfo'
 import AvailabilityCalendar from './AvailabilityCalendar'
@@ -26,7 +27,10 @@ async function getOrientations(images: string[]) {
       const metadata = await sharp(path.join(process.cwd(), 'public', 'media', filename)).metadata()
       const orientation = (metadata.width || 0) >= (metadata.height || 0) ? 'landscape' : 'portrait'
       orientationCache.set(src, orientation); result[src] = orientation; result[filename] = orientation
-    } catch { result[src] = 'portrait' }
+    } catch {
+      const filename = decodeURIComponent(src.split('/').pop() || '').split('?')[0]
+      result[src] = imageOrientations[filename] || 'portrait'
+    }
   }))
   return result
 }
