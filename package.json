@@ -15,15 +15,19 @@
   "dependencies": {
     "@payloadcms/db-postgres": "3.92.0",
     "@payloadcms/next": "3.92.0",
+    "@payloadcms/storage-vercel-blob": "3.92.0",
+    "@vercel/blob": "^2.3.1",
+    "@vercel/functions": "^4.0.4",
     "date-fns": "^4.1.0",
     "ical.js": "^2.2.1",
-    "nodemailer": "^7.0.6",
     "next": "16.4.3",
+    "nodemailer": "^7.0.6",
     "payload": "3.92.0",
     "pg": "^8.16.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "sanitize-html": "^2.17.0",
+    "sharp": "^0.35.6",
     "stripe": "^23.0.1",
     "zod": "^4.1.12"
   },
@@ -34,7 +38,7 @@
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "@types/sanitize-html": "^2.16.0",
-    "typescript": "^5.9.3",
-    "tsx": "^4.20.6"
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
   }
 }
