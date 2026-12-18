@@ -66,7 +66,9 @@ Proměnné prostředí (Vercel → Settings → Environment Variables; hodnoty n
 | `ICAL_EXPORT_SECRET` | klíč pro export kalendáře `/api/ical/{cabin}` |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | webhook: `https://<doména>/api/stripe/webhook` |
 | `TERMS_VERSION` | verze obchodních podmínek |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `OWNER_EMAIL` | odesílání e-mailů |
+| `RESEND_API_KEY` | odesílání e-mailů přes Resend (doména navalachy.cz musí být v Resendu ověřená) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | volitelně jiný SMTP server místo Resendu |
+| `MAIL_FROM`, `OWNER_EMAIL` | odesílatel (výchozí `Na Valachy <info@navalachy.cz>`) a adresa pro upozornění (výchozí info@navalachy.cz) |
 | `PG_POOL_MAX` | volitelné, výchozí 3 spojení na instanci |
 | `MEDIA_BASE_URL` | volitelné; jinak se adresa Blobu odvodí z tokenu |
 

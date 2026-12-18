@@ -5,26 +5,36 @@ function escape(value: unknown): string {
 }
 
 const mailFrom = () => process.env.MAIL_FROM || 'Na Valachy <info@navalachy.cz>'
+const ownerEmail = () => process.env.OWNER_EMAIL || 'info@navalachy.cz'
 
+// Resend (RESEND_API_KEY) is used through its SMTP interface, so no extra SDK is needed.
+// Any other provider works through the SMTP_* variables, which take precedence.
 function createTransport() {
-  if (!process.env.SMTP_HOST || !process.env.OWNER_EMAIL) throw new Error('SMTP nebo OWNER_EMAIL není nastaven')
-  const port = Number(process.env.SMTP_PORT || 587)
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST, port, secure: port === 465,
-    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } : undefined,
-  })
+  if (process.env.SMTP_HOST) {
+    const port = Number(process.env.SMTP_PORT || 587)
+    return nodemailer.createTransport({
+      host: process.env.SMTP_HOST, port, secure: port === 465,
+      auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } : undefined,
+    })
+  }
+  if (process.env.RESEND_API_KEY) {
+    return nodemailer.createTransport({ host: 'smtp.resend.com', port: 465, secure: true, auth: { user: 'resend', pass: process.env.RESEND_API_KEY } })
+  }
+  throw new Error('Odesílání e-mailů není nastaveno (chybí RESEND_API_KEY nebo SMTP_HOST)')
 }
+
+const providerName = () => process.env.SMTP_HOST || (process.env.RESEND_API_KEY ? 'Resend' : '')
 
 /** Sends a test message to OWNER_EMAIL so the owner can check the SMTP settings from /sprava. */
 export async function sendTestEmail() {
   const transport = createTransport()
   await transport.verify()
   const info = await transport.sendMail({
-    from: mailFrom(), to: process.env.OWNER_EMAIL,
+    from: mailFrom(), to: ownerEmail(),
     subject: 'Zkušební e-mail – Na Valachy',
-    html: `<p>Odesílání e-mailů z webu funguje.</p><p>Odesláno ${escape(new Date().toLocaleString('cs-CZ', { timeZone: 'Europe/Prague' }))} přes ${escape(process.env.SMTP_HOST)}.</p>`,
+    html: `<p>Odesílání e-mailů z webu funguje.</p><p>Odesláno ${escape(new Date().toLocaleString('cs-CZ', { timeZone: 'Europe/Prague' }))} přes ${escape(providerName())}.</p>`,
   })
-  return { to: String(process.env.OWNER_EMAIL), messageId: info.messageId }
+  return { to: ownerEmail(), messageId: info.messageId }
 }
 
 export async function deliverNotice(row: {
@@ -40,10 +50,10 @@ export async function deliverNotice(row: {
   if (row.kind === 'cancellation' && row.guest_email) {
     await transport.sendMail({ from, to: row.guest_email, subject: 'Zrušení rezervace – Na Valachy', html: `<p>Dobrý den ${escape(row.guest_name)},</p><p>Vaše rezervace byla zrušena. ${booking}.</p><p>Vrácená částka: ${escape(row.payload?.refundCzk ?? 0)} Kč.</p>` })
   }
-  await transport.sendMail({ from, to: process.env.OWNER_EMAIL, subject: `${row.kind}: Na Valachy`, html: `<p>Událost: ${escape(row.kind)}</p><p>${booking}</p><p>Chata: ${escape(row.cabin_id)}</p>` })
+  await transport.sendMail({ from, to: ownerEmail(), subject: `${row.kind}: Na Valachy`, html: `<p>Událost: ${escape(row.kind)}</p><p>${booking}</p><p>Chata: ${escape(row.cabin_id)}</p>` })
 }
 
 export async function deliverSystemAlert(sourceId: number, message: string) {
   const transport = createTransport()
-  await transport.sendMail({ from: mailFrom(), to: process.env.OWNER_EMAIL, subject: 'Chyba synchronizace kalendáře – Na Valachy', html: `<p>Zdroj ${escape(sourceId)} se nepodařilo načíst.</p><p>${escape(message)}</p>` })
+  await transport.sendMail({ from: mailFrom(), to: ownerEmail(), subject: 'Chyba synchronizace kalendáře – Na Valachy', html: `<p>Zdroj ${escape(sourceId)} se nepodařilo načíst.</p><p>${escape(message)}</p>` })
 }
