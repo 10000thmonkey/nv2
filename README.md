@@ -34,12 +34,23 @@ Příklad plánovače je v [`deploy/navalachy-cron.example`](./deploy/navalachy-
 
 ## Nasazení na Vercel
 
-Projekt je připravený pro Vercel (plán Pro, kvůli komerčnímu provozu a cronu po 5–10 minutách).
+Projekt je připravený pro Vercel. Pro komerční provoz podmínky Vercelu vyžadují plán Pro.
 
 - **Databáze:** Neon Postgres (Vercel → Storage). Do `DATABASE_URL` patří *pooled* adresa (host s `-pooler`). Schéma založíte jednorázově z počítače: `./scripts/migrate.sh` a `sql/002_echalupy_ical.sql` (případně obnovou dumpu z lokální databáze).
 - **Fotky:** Vercel Blob (veřejný). Nahrané fotky ukládá Payload do Blobu, pokud je nastaven `BLOB_READ_WRITE_TOKEN`. Bez něj (lokálně) se ukládají do `public/media/uploads`. Adresy `/media/...` zůstávají stejné: `next.config.ts` je na Vercelu přesměruje do Blobu (`/media/uploads/*` → kořen Blobu, ostatní `/media/*` → `media/*` v Blobu). Složka `public/media` není v gitu, staré fotky je proto potřeba jednorázově nahrát do Blobu pod prefix `media/`.
 - **Upload:** Vercel omezuje požadavek na 4,5 MB. Provozní správa (`/sprava`) proto posílá fotky po jedné a větší než 4 MB předem zmenší v prohlížeči.
-- **Cron:** `vercel.json` spouští `/api/cron/sync-calendars` každých 10 minut a `/api/cron/housekeeping` každých 5 minut (GET s `Authorization: Bearer $CRON_SECRET`). POST s `ICAL_CRON_SECRET` z externího plánovače dál funguje.
+- **Cron:** na plánu Hobby povoluje Vercel cron nejvýš jednou denně, proto `vercel.json` žádné crony neobsahuje. Obě úlohy volá externí plánovač (např. cron-job.org nebo GitHub Actions) s hlavičkou `Authorization: Bearer <CRON_SECRET>` (GET i POST; POST přijímá i `ICAL_CRON_SECRET`):
+  - `https://<doména>/api/cron/sync-calendars` každých 10 minut,
+  - `https://<doména>/api/cron/housekeeping` každých 5 minut.
+
+  Na plánu Pro lze crony vrátit do `vercel.json` (Vercel pak posílá `CRON_SECRET` sám):
+
+  ```json
+  "crons": [
+    { "path": "/api/cron/sync-calendars", "schedule": "*/10 * * * *" },
+    { "path": "/api/cron/housekeeping", "schedule": "*/5 * * * *" }
+  ]
+  ```
 - **Region:** funkce běží ve Frankfurtu (`fra1`). Neon a Blob zakládejte ve stejném regionu.
 
 Proměnné prostředí (Vercel → Settings → Environment Variables; hodnoty nikdy necommitujte):

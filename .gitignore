@@ -11,3 +11,4 @@ database.sql.gz
 __pycache__/
 .env*
 !.env.example
+.vercel
