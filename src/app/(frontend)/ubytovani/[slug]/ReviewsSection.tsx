@@ -4,8 +4,11 @@ import { createPortal } from 'react-dom'
 
 type Review = { legacyId: number; title: string; html?: string; text: string; source: string; rating: number; image?: string }
 
-// Old theme: full, half or empty nvicon star for each of the five.
-function Stars({ rating }: { rating: number }) {
+// Old theme: full, half or empty nvicon star for each of the five. Pods gave
+// the old theme ratings like "4,5", which PHP's floatval cut to 4, so the old
+// site never showed half stars: round down the same way.
+function Stars({ rating: rawRating }: { rating: number }) {
+  const rating = Math.floor(rawRating)
   return <div className="review-stars" aria-label={`Hodnocení ${rating} z 5`}>{[1, 2, 3, 4, 5].map((star) => <i key={star} className={`nvicon nvicon-${star <= rating ? 'star' : star - rating <= .5 ? 'star-half' : 'star-empty'}`} />)}</div>
 }
 
