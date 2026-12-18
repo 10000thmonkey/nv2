@@ -40,6 +40,22 @@ export async function sendTestEmail() {
   return { to: ownerEmail(), messageId: info.messageId }
 }
 
+/** Sends an accommodation inquiry from the cabin page to OWNER_EMAIL; replies go straight to the guest. */
+export async function sendInquiry(inquiry: { cabin: string; name: string; email: string; dates: string; guests?: number; message?: string; url?: string }) {
+  const transport = createTransport()
+  const rows: Array<[string, unknown]> = [
+    ['Ubytování', inquiry.cabin], ['Jméno', inquiry.name], ['E-mail', inquiry.email],
+    ['Požadovaný termín', inquiry.dates], ['Počet osob', inquiry.guests ?? '–'],
+  ]
+  const message = inquiry.message ? `<p><b>Zpráva:</b></p><p>${escape(inquiry.message).replace(/\n/g, '<br>')}</p>` : ''
+  const link = inquiry.url ? `<p style="color:#888">Odesláno ze stránky ${escape(inquiry.url)}</p>` : ''
+  await transport.sendMail({
+    from: mailFrom(), to: ownerEmail(), replyTo: { name: inquiry.name, address: inquiry.email },
+    subject: `Poptávka: ${inquiry.cabin} – ${inquiry.dates}`,
+    html: `<p>Nová poptávka ubytování z webu. Odpovědí na tento e-mail napíšete přímo hostovi.</p><table>${rows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#888">${k}</td><td>${escape(v)}</td></tr>`).join('')}</table>${message}${link}`,
+  })
+}
+
 export async function deliverNotice(row: {
   kind: string; guest_name?: string; guest_email?: string; arrival?: string;
   departure?: string; cabin_id?: number; payload?: { refundCzk?: number };

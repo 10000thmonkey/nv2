@@ -145,3 +145,20 @@
 .avail-day.empty{background:#f5f5f5}
 .avail-calendar .calendar-legend{margin-top:26px}
 @media(max-width:700px){.avail-months{grid-template-columns:1fr;gap:30px}}
+
+/* Inquiry form under the availability calendar */
+.cabin-detail-page .inquiry-form-box{grid-column:1;padding:50px;border-radius:40px;background:#fff;box-shadow:0 8px 38px rgb(35 47 91 / 9%);color:#898989}
+#page .cabin-detail-page .inquiry-form-box h2{margin:0 0 6px;color:var(--primary);font-size:25px;font-weight:400;line-height:1.4}
+.cabin-detail-page .inquiry-form-lead{margin:0 0 28px;font-size:16px;line-height:1.5}
+.cabin-detail-page .inquiry-form-box form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cabin-detail-page .inquiry-form-box label{display:grid;gap:12px;font-size:16px}
+.cabin-detail-page .inquiry-form-box input,.cabin-detail-page .inquiry-form-box textarea{width:100%;padding:16px 18px;border:2px solid #f0f0f0;border-radius:14px;background:#f6f6f6;color:var(--primary);font:inherit;font-size:14px}
+.cabin-detail-page .inquiry-form-box input:focus,.cabin-detail-page .inquiry-form-box textarea:focus{outline:none;border-color:#f3c9bb;background:#fff}
+.cabin-detail-page .inquiry-form-box textarea{min-height:146px;resize:vertical}
+.cabin-detail-page .inquiry-form-full,.cabin-detail-page .inquiry-form-error{grid-column:1/-1}
+.cabin-detail-page .inquiry-form-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cabin-detail-page .inquiry-form-box button{grid-column:1/-1;justify-self:end;padding:18px 30px;border:0;border-radius:30px;background:var(--secondary);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.cabin-detail-page .inquiry-form-box button:disabled{opacity:.6;cursor:wait}
+.cabin-detail-page .inquiry-form-error{margin:0;color:#a32d22;font-size:14px}
+.cabin-detail-page .inquiry-form-done{margin:0;padding:18px 22px;border-radius:14px;background:#fff0e9;color:var(--primary);font-size:16px}
+@media(max-width:800px){.cabin-detail-page .inquiry-form-box{padding:28px 22px;border-radius:28px}.cabin-detail-page .inquiry-form-box form{grid-template-columns:1fr}.cabin-detail-page .inquiry-form-box button{justify-self:stretch}}

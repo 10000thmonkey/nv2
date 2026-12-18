@@ -14,6 +14,7 @@ import PricingModal from './PricingModal'
 import HostInfo from './HostInfo'
 import AvailabilityCalendar from './AvailabilityCalendar'
 import ReviewsSection from './ReviewsSection'
+import InquiryForm from './InquiryForm'
 import { BasicIcon } from '../../NvIcon'
 import sharp from 'sharp'
 import path from 'node:path'
@@ -79,6 +80,7 @@ export default async function Cabin({ params }: { params: Promise<{ slug: string
     <div className="detail-page wrap-wide">
       <section className="detail-intro box"><div><h1>{cabin.title}</h1><a className="secondary-text" href="#address">{cabin.meta.address}</a></div><p>{cabin.meta.desc_short || cabin.excerpt}</p><div className="amenities"><span><BasicIcon name="group" />{cabin.meta.capacity} osob</span><span><BasicIcon name="beds" />{cabin.meta.bedroom} ložnice</span>{cabin.meta.wifi === '1' && <span><BasicIcon name="wifi" />Wi-fi</span>}{cabin.meta.pets === '1' && <span><BasicIcon name="pets" />Pejsci vítáni</span>}{cabin.meta.parties === '1' && <span><BasicIcon name="party" />Vhodné pro večírky</span>}{cabin.meta.parking === '1' && <span><BasicIcon name="parking" />Parkování na pozemku</span>}</div><div className="detail-actions"><PricingModal summer={cabin.meta.cena_sezona_noc || String(price.nightly)} winter={cabin.meta.cena_mimosezona_noc || cabin.meta.cena_sezona_noc || String(price.nightly)} singlePrice={cabin.legacyId === 171} other={sanitizeHtml(cabin.meta.cena_other || '')} /><CabinDetailModal title={cabin.title} intro={sanitizeHtml(cabin.meta.desc_long || cabin.html)} heroImage={heroImage} sections={detailSections} lightboxImages={lightboxImages} orientations={orientations} /></div></section>
       <section className="availability-section"><h2>Kalendář obsazenosti</h2><AvailabilityCalendar cabinId={cabinRecord?.id} title={cabin.title} /></section>
+      <InquiryForm slug={cabin.slug} capacity={cabinRecord?.capacity || Number(cabin.meta.capacity) || undefined} />
       <ReviewsSection reviews={reviewCards} />
       <HostInfo selfCheckin={cabin.meta.self_checkin} checkin={cabin.meta.checkin} checkout={cabin.meta.checkout} />
       <section className="address-section" id="address"><h2>Adresa</h2><p>{cabin.meta.address}</p><iframe src={`https://www.google.com/maps?q=${encodeURIComponent(cabin.meta.address || cabin.title)}&output=embed`} title={`Mapa – ${cabin.title}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></section>
