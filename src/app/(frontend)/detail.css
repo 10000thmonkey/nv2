@@ -103,3 +103,26 @@
 @media(max-width:1200px){.cabin-detail-page .host-box{padding:30px}}
 @media(max-width:800px){.cabin-detail-page .host-box{grid-template-columns:1fr;gap:30px;padding:22px}.cabin-detail-page .host-box-host{gap:22px}}
 @media(max-width:440px){.cabin-detail-page .host-box{padding:15px}.cabin-detail-page .host-box-host{flex-direction:column}}
+
+/* Review stars and text: old theme nvicon stars, paragraphs as on the old site */
+.cabin-detail-page .review-stars{display:flex;gap:5px;color:rgb(255 255 0);font-size:18px;line-height:1}
+.cabin-detail-page .review-stars .nvicon{font-size:inherit;line-height:1}
+#page .cabin-detail-page .review-card .review-text{margin:18px 0 0}
+#page .cabin-detail-page .review-card .review-text p{margin:0}
+
+/* All reviews popup: same as the old theme's #accomodation-modal-reviews */
+.reviews-popup{position:fixed;inset:0;z-index:1000;background:rgb(118 116 116 / 70%)}
+.reviews-popup:before{content:'';position:fixed;inset:0;z-index:-1;background:rgb(0 0 0 / 60%)}
+.reviews-popup-dialog{position:absolute;top:50%;left:50%;display:flex;flex-direction:column;width:100%;max-width:700px;max-height:95vh;overflow:hidden;transform:translate(-50%,-50%);border-radius:15px;background:#fff;color:var(--copy-color,#878787);font-size:18px;line-height:1.5}
+.reviews-popup-close{position:absolute;top:20px;right:20px;z-index:15;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 7px -5px rgb(0 0 0 / 5%),0 5px 30px rgb(0 0 0 / 5%);color:var(--primary);font:inherit;font-size:25px;line-height:1;cursor:pointer}
+.reviews-popup-dialog>article{flex:1;overflow:auto;padding:50px;text-align:left}
+.reviews-popup-review{display:flex;flex-direction:column;gap:15px;padding:15px 0}
+.reviews-popup-head{display:flex;align-items:center;gap:10px}
+.reviews-popup-avatar img,.reviews-popup-avatar .review-avatar-placeholder{display:block;width:64px;height:64px;flex-basis:64px;border-radius:50%;object-fit:cover}
+#page .reviews-popup-head h3{margin:5px 0;color:var(--primary);font-size:18px;font-weight:600;line-height:1.5}
+.reviews-popup-source{font-style:italic}
+.reviews-popup .review-stars{display:flex;gap:5px;color:rgb(255 255 0);font-size:18px;line-height:1}
+#page .reviews-popup .review-text,#page .reviews-popup .review-text p{margin:0;color:var(--copy-color,#878787);font-size:18px;line-height:1.5}
+@media(max-width:1200px){.reviews-popup-dialog>article{padding:30px}}
+@media(max-width:800px){.reviews-popup-dialog{top:0;left:0;max-width:100vw;max-height:100vh;transform:none;border-radius:15px 15px 0 0}.reviews-popup-dialog>article{padding:22px}}
+@media(max-width:440px){.reviews-popup-dialog>article{padding:15px}}

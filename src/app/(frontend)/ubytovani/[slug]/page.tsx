@@ -9,6 +9,7 @@ import { roomGalleries } from '@/data/room-galleries'
 import { cabinGalleries } from '@/data/cabin-galleries'
 import { cabinReviewIds } from '@/data/legacy-reviews'
 import { imageOrientations } from '@/data/image-orientations'
+import { legacyReviewHtml, legacyReviewSource } from '@/data/legacy-review-texts'
 import PricingModal from './PricingModal'
 import HostInfo from './HostInfo'
 import AvailabilityCalendar from './AvailabilityCalendar'
@@ -55,7 +56,7 @@ export default async function Cabin({ params }: { params: Promise<{ slug: string
   const reviews = linkedReviewIds.length
     ? linkedReviewIds.map((id) => reviewById.get(id)).filter((review): review is NonNullable<typeof review> => Boolean(review))
     : allReviews.filter((review) => Object.values(review.meta).some((value) => String(value) === String(cabin.legacyId)))
-  const reviewCards = reviews.map((review) => ({ legacyId: review.legacyId, title: review.title, text: review.meta.text || review.excerpt || review.html.replace(/<[^>]*>/g, ''), source: review.meta.source || 'Airbnb', rating: Number(review.meta.rating || 0), image: imageUrl(review.featuredImage) }))
+  const reviewCards = reviews.map((review) => ({ legacyId: review.legacyId, title: review.title, html: legacyReviewHtml[review.legacyId], text: review.meta.text || review.excerpt || review.html.replace(/<[^>]*>/g, ''), source: legacyReviewSource[review.legacyId] || review.meta.source || 'Airbnb', rating: Number(review.meta.rating || 0), image: imageUrl(review.featuredImage) }))
   const price = await cabinPrice(slug)
   const storedCabinGallery = String(cabin.meta.gallery || '').split(/[\n,]+/).map((value) => value.trim()).filter((value) => Boolean(value) && !/^\d+$/.test(value))
   const gallery = (storedCabinGallery.length ? storedCabinGallery : cabinGalleries[slug] || [cabin.featuredImage, ...rooms.map((room) => String(room.meta.foto))]).map((value) => imageUrl(value)).filter((value): value is string => Boolean(value))

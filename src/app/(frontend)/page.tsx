@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getContent, imageUrl, type ContentItem } from '@/lib/content'
 import HomeSlider from './HomeSlider'
 import { homepageReviewIds, reviewCabinSlug } from '@/data/legacy-reviews'
+import { legacyHomepageReviewText } from '@/data/legacy-review-texts'
 
 const fallbackCabins = [
   { title: 'Horská chata Azzy', slug: 'horska-chata-azzy', image: '/media/WhatsApp-Image-2022-09-12-at-5.12.24-PM.webp', address: 'Královec, Valašské Klobouky' },
@@ -67,7 +68,7 @@ export default async function Home() {
 
     <section className="home-testimonials">
       <HomeSlider controls className="home-review-slider">{reviewItems.map((review) => {
-        const text = review.meta.text || review.excerpt || review.html.replace(/<[^>]*>/g, '').slice(0, 480)
+        const text = legacyHomepageReviewText[review.legacyId] || review.meta.text || review.excerpt || review.html.replace(/<[^>]*>/g, '').slice(0, 480)
         const cabin = cabinForReview(review)
         return <article className="home-review" key={review.legacyId}><p>"{text}"</p><footer><span>{review.title}</span><small>{review.meta.source || 'Airbnb'}</small><Link href={cabin.href}>{cabin.title}</Link></footer></article>
       })}</HomeSlider>
