@@ -1,8 +1,6 @@
 import Link from 'next/link'
-import { getContent, imageUrl, type ContentItem } from '@/lib/content'
+import { getContent, imageUrl, reviewPlainText, reviewSourceLabel, type ContentItem } from '@/lib/content'
 import HomeSlider from './HomeSlider'
-import { homepageReviewIds, reviewCabinSlug } from '@/data/legacy-reviews'
-import { legacyHomepageReviewText } from '@/data/legacy-review-texts'
 
 const fallbackCabins = [
   { title: 'Horská chata Azzy', slug: 'horska-chata-azzy', image: '/media/WhatsApp-Image-2022-09-12-at-5.12.24-PM.webp', address: 'Královec, Valašské Klobouky' },
@@ -43,14 +41,13 @@ export default async function Home() {
     const cabin = cabins.find((item) => item.slug === fallback.slug)
     return cabin ? { ...fallback, title: cabin.title, image: imageUrl(cabin.featuredImage) || fallback.image, address: cabin.meta.address || fallback.address } : fallback
   })
-  // Same reviews and order as the old site; fall back to the homepage flag.
-  const reviewById = new Map(reviews.map((review) => [review.legacyId, review]))
-  const legacyReviews = homepageReviewIds.map((id) => reviewById.get(id)).filter((review): review is ContentItem => Boolean(review))
-  const displayedReviews = legacyReviews.length ? legacyReviews : reviews.filter((review) => review.meta.homepage === '1').sort((a, b) => a.title.localeCompare(b.title, 'cs'))
+  // Reviews flagged for the homepage, by name as on the old site. Each links to
+  // the cabin in its "accomodation" meta (the cabin's legacy ID).
+  const displayedReviews = reviews.filter((review) => review.meta.homepage === '1').sort((a, b) => a.title.localeCompare(b.title, 'cs'))
   const cabinForReview = (review: ContentItem) => {
-    const slug = reviewCabinSlug[review.legacyId]
-    const cabin = (slug ? displayedCabins.find((item) => item.slug === slug) : undefined)
+    const owner = cabins.find((item) => String(item.legacyId) === String(review.meta.accomodation || review.meta.ubytko))
       || cabins.find((item) => (item.meta.reviews || '').split(',').includes(String(review.legacyId)))
+    const cabin = owner ? displayedCabins.find((item) => item.slug === owner.slug) || owner : undefined
     return cabin ? { title: cabin.title, href: `/ubytovani/${cabin.slug}/` } : { title: 'Ubytování Na Valachy', href: '/ubytovani/' }
   }
   const reviewItems = displayedReviews.length ? displayedReviews : [fallbackReview]
@@ -68,9 +65,9 @@ export default async function Home() {
 
     <section className="home-testimonials">
       <HomeSlider controls className="home-review-slider">{reviewItems.map((review) => {
-        const text = legacyHomepageReviewText[review.legacyId] || review.meta.text || review.excerpt || review.html.replace(/<[^>]*>/g, '').slice(0, 480)
+        const text = reviewPlainText(review.meta.text || review.excerpt || review.html).slice(0, 480)
         const cabin = cabinForReview(review)
-        return <article className="home-review" key={review.legacyId}><p>"{text}"</p><footer><span>{review.title}</span><small>{review.meta.source || 'Airbnb'}</small><Link href={cabin.href}>{cabin.title}</Link></footer></article>
+        return <article className="home-review" key={review.legacyId}><p>"{text}"</p><footer><span>{review.title}</span><small>{reviewSourceLabel(review.meta.source)}</small><Link href={cabin.href}>{cabin.title}</Link></footer></article>
       })}</HomeSlider>
     </section>
 

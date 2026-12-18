@@ -1,15 +1,13 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import sanitizeHtml from 'sanitize-html'
-import { getContent, imageUrl, cabinPrice } from '@/lib/content'
+import { getContent, imageUrl, cabinPrice, reviewSourceLabel } from '@/lib/content'
 import { cms } from '@/lib/payload'
 import CabinGallery from './CabinGallery'
 import CabinDetailModal from './CabinDetailModal'
 import { roomGalleries } from '@/data/room-galleries'
 import { cabinGalleries } from '@/data/cabin-galleries'
-import { cabinReviewIds } from '@/data/legacy-reviews'
 import { imageOrientations } from '@/data/image-orientations'
-import { legacyReviewHtml, legacyReviewSource } from '@/data/legacy-review-texts'
 import PricingModal from './PricingModal'
 import HostInfo from './HostInfo'
 import AvailabilityCalendar from './AvailabilityCalendar'
@@ -52,12 +50,16 @@ export default async function Cabin({ params }: { params: Promise<{ slug: string
   const allReviews = await getContent('reviews')
   const allTips = await getContent('tips')
   const reviewById = new Map(allReviews.map((review) => [String(review.legacyId), review]))
-  const legacyIds = cabinReviewIds[cabin.slug]?.map(String)
-  const linkedReviewIds = legacyIds?.length ? legacyIds : String(cabin.meta.reviews || '').split(',').map((id) => id.trim()).filter(Boolean)
+  // The cabin's "reviews" meta lists review legacy IDs in display order (as on the old site).
+  const linkedReviewIds = String(cabin.meta.reviews || '').split(',').map((id) => id.trim()).filter(Boolean)
   const reviews = linkedReviewIds.length
     ? linkedReviewIds.map((id) => reviewById.get(id)).filter((review): review is NonNullable<typeof review> => Boolean(review))
     : allReviews.filter((review) => Object.values(review.meta).some((value) => String(value) === String(cabin.legacyId)))
-  const reviewCards = reviews.map((review) => ({ legacyId: review.legacyId, title: review.title, html: legacyReviewHtml[review.legacyId], text: review.meta.text || review.excerpt || review.html.replace(/<[^>]*>/g, ''), source: legacyReviewSource[review.legacyId] || review.meta.source || 'Airbnb', rating: Number(review.meta.rating || 0), image: imageUrl(review.featuredImage) }))
+  const reviewCards = reviews.map((review) => {
+    const raw = review.meta.text || review.excerpt || review.html
+    const html = /<[a-z]/i.test(raw) ? sanitizeHtml(raw, { allowedTags: ['p', 'br'], allowedAttributes: {} }) : undefined
+    return { legacyId: review.legacyId, title: review.title, html, text: raw, source: reviewSourceLabel(review.meta.source), rating: Number(review.meta.rating || 0), image: imageUrl(review.featuredImage) }
+  })
   const price = await cabinPrice(slug)
   const storedCabinGallery = String(cabin.meta.gallery || '').split(/[\n,]+/).map((value) => value.trim()).filter((value) => Boolean(value) && !/^\d+$/.test(value))
   const gallery = (storedCabinGallery.length ? storedCabinGallery : cabinGalleries[slug] || [cabin.featuredImage, ...rooms.map((room) => String(room.meta.foto))]).map((value) => imageUrl(value)).filter((value): value is string => Boolean(value))

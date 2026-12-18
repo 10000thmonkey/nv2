@@ -37,3 +37,14 @@ export async function cabinPrice(slug: string): Promise<{ nightly: number; clean
   }
   return prices[slug] || { nightly: 0, cleaning: 0 }
 }
+
+/** Review source as the old site labelled it. */
+export function reviewSourceLabel(source?: string): string {
+  const labels: Record<string, string> = { airbnb: 'Airbnb', echalupy: 'E-chalupy', booking: 'Booking' }
+  return source ? labels[source.toLowerCase()] || source : 'Airbnb'
+}
+
+/** Plain text of a review stored as HTML (paragraphs and line breaks). */
+export function reviewPlainText(value: string): string {
+  return value.replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>\s*<p[^>]*>/gi, '\n').replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").trim()
+}
