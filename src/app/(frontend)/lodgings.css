@@ -1,0 +1,17 @@
+.lodgings-page{background:#fff;color:var(--primary)}
+.lodgings-hero{position:relative;height:500px;display:grid;place-items:center;overflow:hidden;color:#fff}
+.lodgings-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.lodgings-hero-shade{position:absolute;inset:0;background:rgb(15 20 28 / 48%)}
+.lodgings-hero h1{position:relative;z-index:1;margin:0;padding:30px;text-align:center;font-size:52px;line-height:1.15}
+.lodgings-grid{width:min(1320px,calc(100% - 80px));margin:0 auto;padding:85px 0 165px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;align-items:start}
+.lodging-card{overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 12px 38px rgb(32 43 80 / 10%)}
+.lodging-card-image{position:relative;display:block;aspect-ratio:1.25;overflow:hidden;background:#eee}
+.lodging-card-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.lodging-card:hover .lodging-card-image img{transform:scale(1.035)}
+.lodging-card-prev,.lodging-card-next{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:55px;line-height:1;text-shadow:0 2px 8px #0008}.lodging-card-prev{left:18px}.lodging-card-next{right:18px}
+.lodging-card-body{padding:26px 26px 24px}.lodging-card header{min-height:92px}.lodging-card h2{margin:0 0 4px;font-size:27px;font-weight:400;line-height:1.2}.lodging-card header p{margin:0;color:#999;font-size:15px;font-style:italic}
+.lodging-card-facts{display:grid;gap:8px;margin:17px 0 27px}.lodging-card-facts span{display:flex;align-items:center;gap:7px;font-size:16px}.lodging-card-facts i{width:23px;font-size:19px}.lodging-card-facts b{font-size:18px}
+.lodging-card footer{display:flex;align-items:end;justify-content:space-between;gap:15px}.lodging-card footer p{margin:0;display:grid;grid-template-columns:auto auto;align-items:baseline;color:#68708a;font-size:14px}.lodging-card footer strong{font-size:27px;font-weight:400;color:var(--primary)}.lodging-card footer small{grid-column:1/-1;color:#929292;font-size:14px}.lodging-card footer>a{min-width:108px;border-radius:30px;padding:14px 22px;background:var(--secondary);color:#fff;text-align:center}
+body:has(.lodgings-page) .site-footer{background:#fff;color:var(--primary);padding-top:45px}body:has(.lodgings-page) .site-footer .footer-logo img{filter:none}
+@media(max-width:1000px){.lodgings-grid{width:calc(100% - 44px);grid-template-columns:repeat(2,minmax(0,1fr))}.lodgings-hero h1{font-size:44px}}
+@media(max-width:680px){.lodgings-hero{height:390px}.lodgings-hero h1{font-size:36px}.lodgings-grid{grid-template-columns:1fr;padding-block:55px 90px}.lodging-card-image{aspect-ratio:1.2}}

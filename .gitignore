@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.env
+.env.local
+private/
+public/media/
+*.log
+
+database.sql.gz
+*.tsbuildinfo
+__pycache__/

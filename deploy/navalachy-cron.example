@@ -1,0 +1,5 @@
+# Spouštět pod uživatelem, který má přístup k VPS. Tajný klíč neukládejte do URL.
+# Synchronizace Airbnb/Booking iCal každých 10 minut.
+*/10 * * * * curl --fail --silent --show-error -X POST -H 'Authorization: Bearer DOPLNIT_ICAL_CRON_SECRET' https://navalachy.cz/api/cron/sync-calendars >/dev/null
+# Uvolnění prošlých blokací a odeslání e-mailů každých 5 minut.
+*/5 * * * * curl --fail --silent --show-error -X POST -H 'Authorization: Bearer DOPLNIT_ICAL_CRON_SECRET' https://navalachy.cz/api/cron/housekeeping >/dev/null

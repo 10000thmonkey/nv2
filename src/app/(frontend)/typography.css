@@ -1,0 +1,108 @@
+/* Typography and rhythm from the original Na Valachy theme. Kept last so the
+   older compatibility styles cannot accidentally change the visual hierarchy. */
+:root{
+  --type-xs:13px;
+  --type-sm:17px;
+  --type-md:20px;
+  --type-hg:28px;
+  --type-lg:36px;
+  --type-xl:54px;
+  --type-xxl:68px;
+  --copy-color:#878787;
+}
+
+body,button,input,textarea,select{font-family:Poppins,Arial,sans-serif}
+body{font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,textarea,select{font-size:var(--type-sm)}
+strong,b{font-weight:600}
+
+.site-header .desktop-nav{gap:48px;font-size:var(--type-sm);font-weight:400;letter-spacing:0;text-transform:none}
+.site-header .desktop-nav a{line-height:1.5}
+.site-header .mobile-nav a{font-size:var(--type-hg);font-weight:400;line-height:1.4}
+
+.home-page h1,.home-page h2,.lodgings-page h1,.lodgings-page h2,.cabin-detail-page h1,
+.cabin-detail-page h2,.cabin-detail-page h3,.tips-archive h1,.tips-archive h2,
+.detail-hero-title h1,.article h1,.article h2,.article h3{letter-spacing:-.02em}
+
+.home-accommodation h1{font-size:var(--type-xxl);font-weight:700;line-height:1.1}
+.home-cabin-card strong{font-size:var(--type-md);font-weight:400;line-height:1.3}
+.home-cabin-card small{font-size:15px;font-weight:400;line-height:1.4}
+.home-review p{font-size:var(--type-md);font-weight:400;line-height:1.55}
+.home-review footer{font-size:var(--type-sm);line-height:1.45}
+.home-category-copy h2{font-size:var(--type-xxl);font-weight:700;line-height:1.1}
+.home-category-copy p{font-size:var(--type-md);font-weight:400;line-height:1.55}
+.home-outline-button{font-size:var(--type-sm);font-weight:500;line-height:1.4}
+.home-image-card>span{font-size:var(--type-sm);font-weight:400;line-height:1.35}
+.home-highlight h2{font-size:var(--type-lg);font-weight:700;line-height:1.15}
+.home-highlight p{font-size:var(--type-sm);font-weight:400;line-height:1.55}
+
+.lodgings-hero h1{font-size:var(--type-xl);font-weight:600;line-height:1.25;letter-spacing:-.015em}
+.lodging-card h2{font-size:var(--type-hg);font-weight:400;line-height:1.25}
+.lodging-card header p{font-size:16px;line-height:1.45}
+.lodging-card-facts span{font-size:var(--type-sm);line-height:1.4}
+.lodging-card-facts b{font-size:var(--type-md);font-weight:500}
+.lodging-card footer p,.lodging-card footer small{font-size:16px;line-height:1.35}
+.lodging-card footer strong{font-size:var(--type-hg);font-weight:400}
+.lodging-card footer>a{font-size:var(--type-md);font-weight:400;line-height:1.35}
+
+.cabin-detail-page .detail-intro h1{font-size:var(--type-lg);font-weight:700;line-height:1.25}
+.cabin-detail-page .detail-intro .secondary-text{font-size:15px;line-height:1.45}
+.cabin-detail-page .detail-intro>p{font-size:var(--type-sm);font-weight:400;line-height:1.6}
+.cabin-detail-page .detail-intro .amenities span{font-size:var(--type-sm);font-weight:400;line-height:1.45}
+.cabin-detail-page .detail-actions button{font-size:15px;font-weight:500;line-height:1.4}
+.cabin-detail-page .availability-section h2,.cabin-detail-page .reviews-detail>h2,
+.cabin-detail-page .address-section h2,.nearby-tips h2{font-size:var(--type-hg);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.cabin-detail-page .review-card-head strong{font-weight:600}
+.cabin-detail-page .review-card p{font-weight:400;line-height:1.55}
+.cabin-detail-page .host-info h3{font-size:var(--type-md);font-weight:500;line-height:1.4}
+.nearby-tip-card h3{font-size:var(--type-md);font-weight:500;line-height:1.35}
+.nearby-tip-card p{font-size:15px;line-height:1.45}
+
+.tips-archive.listing{padding-top:0}
+.tips-archive .archive-heading{padding:92px 0 48px}
+.tips-archive .archive-heading .eyebrow{margin:0;color:var(--secondary);font-size:var(--type-xs);font-weight:600;line-height:1.5;letter-spacing:.16em}
+.tips-archive .archive-heading h1{max-width:none;margin:6px 0 0;color:var(--primary);font-size:var(--type-xxl);font-weight:600;line-height:1.2}
+.tips-archive .filters{margin-bottom:40px;padding:16px 0}
+.tips-archive .filters span{font-size:var(--type-xs);font-weight:600;letter-spacing:.08em}
+.tips-archive .filters button{font-size:var(--type-xs);font-weight:500;line-height:1.4;letter-spacing:.06em}
+.tips-archive .archive-tip span{font-size:var(--type-md);font-weight:400;line-height:1.35}
+
+.detail-hero-title .eyebrow{font-size:var(--type-xs);font-weight:600;letter-spacing:.16em}
+.detail-hero-title h1{font-size:var(--type-xl);font-weight:600;line-height:1.2}
+.article{color:var(--copy-color);font-size:var(--type-md);font-weight:400;line-height:1.7}
+.article>h1,.article h1{margin:5px 0 35px;color:var(--primary);font-size:var(--type-xl);font-weight:600;line-height:1.25}
+.article h2{margin:42px 0 15px;color:var(--primary);font-size:var(--type-lg);font-weight:500;line-height:1.3}
+.article h3{margin:32px 0 12px;color:var(--primary);font-size:var(--type-hg);font-weight:500;line-height:1.35}
+.article p{margin:0 0 18px}
+
+.button,.outline-button{font-size:var(--type-sm);font-weight:500;line-height:1.4}
+.site-footer{font-weight:400;line-height:1.55}
+.site-footer .footer-contact,.site-footer .footer-nav{font-size:15px}
+.site-footer .footer-nav a{font-weight:400}
+.site-footer .footer-legal,.site-footer .footer-credit{font-size:12px;line-height:1.45}
+
+@media(max-width:1000px){
+  .home-accommodation h1,.home-category-copy h2,.tips-archive .archive-heading h1{font-size:var(--type-xl)}
+}
+@media(max-width:800px){
+  .site-header .desktop-nav{font-size:14px}
+  .home-accommodation h1,.home-category-copy h2{font-size:var(--type-lg)}
+  .home-review p,.home-category-copy p{font-size:18px}
+  .lodgings-hero h1,.detail-hero-title h1,.article>h1,.article h1{font-size:var(--type-lg)}
+  .tips-archive .archive-heading{padding:64px 0 36px}
+  .tips-archive .archive-heading h1{font-size:42px}
+  .article{font-size:18px}
+  .article h2{font-size:var(--type-hg)}
+  .article h3{font-size:var(--type-md)}
+  .cabin-detail-page .detail-page,.cabin-detail-page .detail-page>*{min-width:0}
+  .cabin-detail-page .detail-intro{overflow:hidden}
+  .cabin-detail-page .detail-intro h1{font-size:32px;line-height:1.25}
+  .cabin-detail-page .detail-intro>p{overflow-wrap:anywhere;font-size:17px;line-height:1.6}
+  .cabin-detail-page .detail-actions{flex-wrap:wrap;gap:12px}
+  .cabin-detail-page .availability-section,.cabin-detail-page .availability-placeholder{width:100%;min-width:0;overflow:hidden}
+  .cabin-detail-page .calendar-head{gap:8px;font-size:13px}
+  .cabin-detail-page .calendar-head strong{min-width:0;text-align:center;overflow-wrap:anywhere}
+  .cabin-detail-page .calendar-grid{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));font-size:13px}
+  .cabin-detail-page .calendar-grid>*{min-width:0;padding:8px 2px}
+  .cabin-detail-page .calendar-legend{font-size:13px}
+}
