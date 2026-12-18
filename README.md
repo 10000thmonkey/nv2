@@ -32,6 +32,35 @@ npm start
 
 Příklad plánovače je v [`deploy/navalachy-cron.example`](./deploy/navalachy-cron.example). Synchronizace má běžet nejméně každých 10 minut; při chybě nebo zastaralém načtení se nové platby pro dotčenou chatu odmítnou a správci se vytvoří upozornění. Export kalendáře pro portály je na `/api/ical/{cabin-slug}` a vyžaduje `?key=ICAL_EXPORT_SECRET`.
 
+## Nasazení na Vercel
+
+Projekt je připravený pro Vercel (plán Pro, kvůli komerčnímu provozu a cronu po 5–10 minutách).
+
+- **Databáze:** Neon Postgres (Vercel → Storage). Do `DATABASE_URL` patří *pooled* adresa (host s `-pooler`). Schéma založíte jednorázově z počítače: `./scripts/migrate.sh` a `sql/002_echalupy_ical.sql` (případně obnovou dumpu z lokální databáze).
+- **Fotky:** Vercel Blob (veřejný). Nahrané fotky ukládá Payload do Blobu, pokud je nastaven `BLOB_READ_WRITE_TOKEN`. Bez něj (lokálně) se ukládají do `public/media/uploads`. Adresy `/media/...` zůstávají stejné: `next.config.ts` je na Vercelu přesměruje do Blobu (`/media/uploads/*` → kořen Blobu, ostatní `/media/*` → `media/*` v Blobu). Složka `public/media` není v gitu, staré fotky je proto potřeba jednorázově nahrát do Blobu pod prefix `media/`.
+- **Upload:** Vercel omezuje požadavek na 4,5 MB. Provozní správa (`/sprava`) proto posílá fotky po jedné a větší než 4 MB předem zmenší v prohlížeči.
+- **Cron:** `vercel.json` spouští `/api/cron/sync-calendars` každých 10 minut a `/api/cron/housekeeping` každých 5 minut (GET s `Authorization: Bearer $CRON_SECRET`). POST s `ICAL_CRON_SECRET` z externího plánovače dál funguje.
+- **Region:** funkce běží ve Frankfurtu (`fra1`). Neon a Blob zakládejte ve stejném regionu.
+
+Proměnné prostředí (Vercel → Settings → Environment Variables; hodnoty nikdy necommitujte):
+
+| Proměnná | Poznámka |
+| --- | --- |
+| `DATABASE_URL` | Neon, pooled connection string |
+| `PAYLOAD_SECRET` | dlouhý náhodný řetězec |
+| `NEXT_PUBLIC_SITE_URL` | veřejná adresa webu, např. `https://navalachy.cz` |
+| `BLOB_READ_WRITE_TOKEN` | nastaví Vercel při připojení Blob store |
+| `CRON_SECRET` | dlouhý náhodný řetězec; Vercel jej posílá cron úlohám |
+| `ICAL_CRON_SECRET` | pro externí plánovač (volitelné, pokud stačí Vercel Cron) |
+| `ICAL_EXPORT_SECRET` | klíč pro export kalendáře `/api/ical/{cabin}` |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | webhook: `https://<doména>/api/stripe/webhook` |
+| `TERMS_VERSION` | verze obchodních podmínek |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM`, `OWNER_EMAIL` | odesílání e-mailů |
+| `PG_POOL_MAX` | volitelné, výchozí 3 spojení na instanci |
+| `MEDIA_BASE_URL` | volitelné; jinak se adresa Blobu odvodí z tokenu |
+
+`BOOTSTRAP_OWNER_EMAIL` a `BOOTSTRAP_OWNER_PASSWORD` se na Vercel nedávají; `npm run seed` se spouští jednorázově z počítače proti produkční databázi.
+
 ## Migrace obsahu
 
 `scripts/import_wordpress.py` pracuje s `database.sql.gz` a `website.tar.gz`, ignoruje vnořené staré zálohy a připraví `private/legacy-content.json`, `private/media-map.json` a `private/migration-inventory.json`. Poslední kontrola zálohy obsahovala 3 chaty, 28 tipů, 55 recenzí a žádné budoucí pobyty od 24. 10. 2026. Před přepnutím DNS je přesto nutné porovnat aktuální budoucí pobyty v živém WordPressu s novou databází.
