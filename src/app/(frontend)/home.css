@@ -44,3 +44,18 @@ body:has(.home-page) .site-footer .footer-logo img{filter:none}
 @media(max-width:800px){.home-review-slider{--homewidth:90vw}.home-review{padding:22px}}
 @media(max-width:500px){.home-review-slider .slider-prev{right:calc(43% + var(--homewidth) / 2)}.home-review-slider .slider-next{left:calc(43% + var(--homewidth) / 2)}}
 @media(max-width:440px){.home-review{padding:15px}}
+
+/* Accommodation section: same box as the old theme (.contentwrap.padding-md,
+   max 1300px like the header) so the title and cards line up with the logo. */
+.home-accommodation.home-container{width:100%;max-width:1300px;margin-inline:auto;padding:65px 22px 135px;display:flex;flex-direction:column;gap:30px}
+#page .home-accommodation h1{margin:0}
+.home-accommodation .home-cabin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;overflow:visible;padding:0}
+.home-accommodation .home-cabin-card{flex:none;aspect-ratio:1;border-radius:30px}
+.home-accommodation .home-cabin-card>span{right:15px;bottom:15px;left:15px;gap:0}
+@media(max-width:1600px){.home-accommodation.home-container{padding-inline:15px}}
+@media(max-width:1200px){.home-accommodation.home-container{max-width:900px;padding-inline:10px}}
+@media(max-width:800px){
+  .home-accommodation.home-container{padding:50px 5px 90px;gap:22px}
+  .home-accommodation .home-cabin-grid{grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:15px}
+  .home-accommodation .home-cabin-card{border-radius:15px}
+}
