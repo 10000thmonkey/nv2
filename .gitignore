@@ -9,3 +9,5 @@ public/media/
 database.sql.gz
 *.tsbuildinfo
 __pycache__/
+.env*
+!.env.example
