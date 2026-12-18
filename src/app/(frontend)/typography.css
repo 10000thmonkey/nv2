@@ -1,103 +1,118 @@
-/* Typography and rhythm from the original Na Valachy theme. Kept last so the
-   older compatibility styles cannot accidentally change the visual hierarchy. */
+/* Typography and rhythm measured from the original Na Valachy theme
+   (navalachy/assets/style.css + framework.css, checked against navalachy.cz).
+   Kept last and scoped to #page so the older compatibility styles in
+   style.css / legacy-reference.css cannot change the visual hierarchy. */
 :root{
-  --type-xs:13px;
-  --type-sm:17px;
-  --type-md:20px;
-  --type-hg:28px;
-  --type-lg:36px;
-  --type-xl:54px;
-  --type-xxl:68px;
+  --font-xs:12px;
+  --font-sm:15px;
+  --font-md:18px;
+  --font-hg:25px;
+  --font-lg:32px;
+  --font-xl:48px;
+  --font-xxl:60px;
   --copy-color:#878787;
 }
 
-body,button,input,textarea,select{font-family:Poppins,Arial,sans-serif}
-body{font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-button,input,textarea,select{font-size:var(--type-sm)}
+body,button,input,textarea,select{font-family:Poppins,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+body{font-size:var(--font-md);font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,textarea,select{font-size:var(--font-md);line-height:1.5}
 strong,b{font-weight:600}
+#page h1,#page h2,#page h3,#page h4,#page h5{letter-spacing:normal}
 
-.site-header .desktop-nav{gap:48px;font-size:var(--type-sm);font-weight:400;letter-spacing:0;text-transform:none}
-.site-header .desktop-nav a{line-height:1.5}
-.site-header .mobile-nav a{font-size:var(--type-hg);font-weight:400;line-height:1.4}
+/* Mobile menu: 25px regular, primary colour */
+.site-header .main-navigation-mobile a{font-size:var(--font-hg);font-weight:400;line-height:1.5;color:var(--primary)}
 
-.home-page h1,.home-page h2,.lodgings-page h1,.lodgings-page h2,.cabin-detail-page h1,
-.cabin-detail-page h2,.cabin-detail-page h3,.tips-archive h1,.tips-archive h2,
-.detail-hero-title h1,.article h1,.article h2,.article h3{letter-spacing:-.02em}
+/* ---------- Home ---------- */
+#page .home-accommodation h1,#page .home-category-copy h2{font-size:var(--font-xxl);font-weight:700;line-height:1.5;letter-spacing:normal}
+#page .home-accommodation h1{margin-bottom:22px}
+#page .home-image-card strong{font-size:var(--font-md);font-weight:500;line-height:1.5}
+#page .home-cabin-card small{font-size:var(--font-sm);font-weight:500;line-height:1.5}
+#page .home-review p{font-size:var(--font-md);font-weight:400;font-style:italic;line-height:1.5;color:var(--copy-color)}
+#page .home-review footer{font-size:var(--font-md);line-height:1.5;color:var(--copy-color)}
+#page .home-review footer small{font-size:var(--font-sm)}
+#page .home-review footer a{font-size:var(--font-md);font-weight:400}
+#page .home-category-copy p{font-size:var(--font-md);font-weight:400;line-height:1.5}
+#page .home-outline-button{font-size:var(--font-md);font-weight:500;line-height:1.5}
+#page .home-highlight .home-star{margin:5px 0;font-size:var(--font-md);font-weight:500;font-style:italic;line-height:1.5;color:var(--copy-color)}
+#page .home-highlight h2{margin:0 0 15px;font-size:var(--font-lg);font-weight:700;line-height:1}
+#page .home-highlight p{font-size:var(--font-md);font-weight:400;line-height:1.5}
 
-.home-accommodation h1{font-size:var(--type-xxl);font-weight:700;line-height:1.1}
-.home-cabin-card strong{font-size:var(--type-md);font-weight:400;line-height:1.3}
-.home-cabin-card small{font-size:15px;font-weight:400;line-height:1.4}
-.home-review p{font-size:var(--type-md);font-weight:400;line-height:1.55}
-.home-review footer{font-size:var(--type-sm);line-height:1.45}
-.home-category-copy h2{font-size:var(--type-xxl);font-weight:700;line-height:1.1}
-.home-category-copy p{font-size:var(--type-md);font-weight:400;line-height:1.55}
-.home-outline-button{font-size:var(--type-sm);font-weight:500;line-height:1.4}
-.home-image-card>span{font-size:var(--type-sm);font-weight:400;line-height:1.35}
-.home-highlight h2{font-size:var(--type-lg);font-weight:700;line-height:1.15}
-.home-highlight p{font-size:var(--type-sm);font-weight:400;line-height:1.55}
+/* ---------- Ubytování (list) ---------- */
+#page .lodgings-hero h1{font-size:var(--font-xxl);font-weight:600;line-height:var(--font-xxl);letter-spacing:normal}
+#page .lodging-card h2{font-size:var(--font-hg);font-weight:500;line-height:1.5}
+#page .lodging-card header p{font-size:var(--font-sm);font-style:italic;line-height:1.5;color:var(--copy-color)}
+#page .lodging-card-facts span{font-size:var(--font-md);font-weight:400;line-height:1.5}
+#page .lodging-card-facts b{font-size:var(--font-md);font-weight:600}
+#page .lodging-card footer p,#page .lodging-card footer small{font-size:var(--font-sm);line-height:1.5}
+#page .lodging-card footer strong{font-size:var(--font-hg);font-weight:400;line-height:1.5}
+#page .lodging-card footer>a{font-size:var(--font-md);font-weight:500;line-height:1.5}
 
-.lodgings-hero h1{font-size:var(--type-xl);font-weight:600;line-height:1.25;letter-spacing:-.015em}
-.lodging-card h2{font-size:var(--type-hg);font-weight:400;line-height:1.25}
-.lodging-card header p{font-size:16px;line-height:1.45}
-.lodging-card-facts span{font-size:var(--type-sm);line-height:1.4}
-.lodging-card-facts b{font-size:var(--type-md);font-weight:500}
-.lodging-card footer p,.lodging-card footer small{font-size:16px;line-height:1.35}
-.lodging-card footer strong{font-size:var(--type-hg);font-weight:400}
-.lodging-card footer>a{font-size:var(--type-md);font-weight:400;line-height:1.35}
+/* ---------- Ubytování (detail) ---------- */
+#page .cabin-detail-page .detail-intro h1{font-size:var(--font-xl);font-weight:600;line-height:var(--font-xxl)}
+#page .cabin-detail-page .detail-intro .secondary-text{font-size:var(--font-md);font-style:italic;line-height:1.5;color:var(--copy-color)}
+#page .cabin-detail-page .detail-intro>p{font-size:var(--font-md);font-weight:400;line-height:1.5;color:var(--copy-color)}
+#page .cabin-detail-page .detail-intro .amenities span{font-size:var(--font-md);font-weight:400;line-height:1.5}
+#page .cabin-detail-page .detail-actions button,#page .cabin-detail-page .gallery-showmore{font-size:var(--font-md);font-weight:500;line-height:1.5}
+#page .cabin-detail-page .availability-section h2,#page .cabin-detail-page .reviews-detail>h2,
+#page .cabin-detail-page .address-section h2,#page .nearby-tips h2,#page .cabin-detail-page section>h2{font-size:var(--font-hg);font-weight:500;line-height:1.5;letter-spacing:normal}
+#page .cabin-detail-page .review-card-head strong{font-size:var(--font-md);font-weight:600;line-height:1.5}
+#page .cabin-detail-page .review-card-head em{margin-top:0;font-size:var(--font-md);font-style:italic;line-height:1.5;color:var(--copy-color)}
+#page .cabin-detail-page .review-card p{font-size:var(--font-md);font-weight:400;line-height:1.5;color:var(--copy-color)}
+#page .cabin-detail-page .all-reviews-button{font-size:var(--font-md);font-weight:500;line-height:1.5}
+#page .cabin-detail-page .host-info h3{font-size:var(--font-md);font-weight:500;line-height:1.5;letter-spacing:normal}
+#page .cabin-detail-page .host-links>*{font-size:var(--font-sm);font-weight:500;line-height:25px}
+#page .cabin-detail-page .quick-question{font-size:var(--font-sm);font-weight:500;line-height:1.5;color:var(--secondary)}
+#page .cabin-detail-page .important-list span{font-size:var(--font-sm);font-weight:400;line-height:25px;color:var(--primary)}
+#page .nearby-tip-card h3{font-size:var(--font-md);font-weight:500;line-height:1.5}
+#page .nearby-tip-card p{font-size:var(--font-md);font-style:italic;line-height:1.5;color:var(--copy-color)}
+#page .nearby-tip-card span,#page .nearby-tips header span{font-size:var(--font-sm);font-weight:500;line-height:1.5}
+#page .cabin-detail-page .address-section p{font-size:var(--font-md);line-height:1.5}
 
-.cabin-detail-page .detail-intro h1{font-size:var(--type-lg);font-weight:700;line-height:1.25}
-.cabin-detail-page .detail-intro .secondary-text{font-size:15px;line-height:1.45}
-.cabin-detail-page .detail-intro>p{font-size:var(--type-sm);font-weight:400;line-height:1.6}
-.cabin-detail-page .detail-intro .amenities span{font-size:var(--type-sm);font-weight:400;line-height:1.45}
-.cabin-detail-page .detail-actions button{font-size:15px;font-weight:500;line-height:1.4}
-.cabin-detail-page .availability-section h2,.cabin-detail-page .reviews-detail>h2,
-.cabin-detail-page .address-section h2,.nearby-tips h2{font-size:var(--type-hg);font-weight:500;line-height:1.3;letter-spacing:-.01em}
-.cabin-detail-page .review-card-head strong{font-weight:600}
-.cabin-detail-page .review-card p{font-weight:400;line-height:1.55}
-.cabin-detail-page .host-info h3{font-size:var(--type-md);font-weight:500;line-height:1.4}
-.nearby-tip-card h3{font-size:var(--type-md);font-weight:500;line-height:1.35}
-.nearby-tip-card p{font-size:15px;line-height:1.45}
+/* ---------- Výlety (list) ---------- */
+#page .tips-archive.listing{padding-top:0}
+#page .tips-archive .archive-heading{padding:92px 0 48px}
+#page .tips-archive .archive-heading .eyebrow{margin:0;color:var(--secondary);font-size:var(--font-md);font-weight:500;font-style:italic;line-height:1.5;letter-spacing:normal;text-transform:none}
+#page .tips-archive .archive-heading h1{max-width:none;margin:5px 0 0;color:var(--primary);font-size:var(--font-xl);font-weight:600;line-height:var(--font-xxl)}
+#page .tips-archive .filters{margin-bottom:40px;padding:16px 0}
+#page .tips-archive .filters span,#page .tips-archive .filters button{font-size:var(--font-md);font-weight:500;line-height:1.5;letter-spacing:normal;text-transform:none}
+#page .tips-archive .filters button:not(.active){color:var(--secondary)}
+#page .image-tag-card span,#page .tips-archive .archive-tip span{font-size:var(--font-md);font-weight:500;line-height:1.5}
 
-.tips-archive.listing{padding-top:0}
-.tips-archive .archive-heading{padding:92px 0 48px}
-.tips-archive .archive-heading .eyebrow{margin:0;color:var(--secondary);font-size:var(--type-xs);font-weight:600;line-height:1.5;letter-spacing:.16em}
-.tips-archive .archive-heading h1{max-width:none;margin:6px 0 0;color:var(--primary);font-size:var(--type-xxl);font-weight:600;line-height:1.2}
-.tips-archive .filters{margin-bottom:40px;padding:16px 0}
-.tips-archive .filters span{font-size:var(--type-xs);font-weight:600;letter-spacing:.08em}
-.tips-archive .filters button{font-size:var(--type-xs);font-weight:500;line-height:1.4;letter-spacing:.06em}
-.tips-archive .archive-tip span{font-size:var(--type-md);font-weight:400;line-height:1.35}
+/* ---------- Výlet (detail) a obecné stránky ---------- */
+#page .detail-hero-title h1{margin:5px 0;font-size:var(--font-xxl);font-weight:600;line-height:var(--font-xxl)}
+#page .detail-hero-title p{margin:0;font-size:var(--font-hg);font-weight:500;line-height:1.5}
+#page .article{color:var(--copy-color);font-size:var(--font-md);font-weight:400;line-height:1.5}
+#page .article p{margin:0 0 15px}
+#page .article>h1,#page .article h1{margin:5px 0 30px;color:var(--primary);font-size:var(--font-xl);font-weight:600;line-height:var(--font-xxl)}
+#page .article h2{margin:30px 0 10px;color:var(--primary);font-size:var(--font-hg);font-weight:500;line-height:1.5}
+#page .article h3{margin:22px 0 5px;color:var(--primary);font-size:var(--font-md);font-weight:500;line-height:1.5}
+#page .article .filters span{font-size:var(--font-sm);font-weight:500;line-height:1.5}
 
-.detail-hero-title .eyebrow{font-size:var(--type-xs);font-weight:600;letter-spacing:.16em}
-.detail-hero-title h1{font-size:var(--type-xl);font-weight:600;line-height:1.2}
-.article{color:var(--copy-color);font-size:var(--type-md);font-weight:400;line-height:1.7}
-.article>h1,.article h1{margin:5px 0 35px;color:var(--primary);font-size:var(--type-xl);font-weight:600;line-height:1.25}
-.article h2{margin:42px 0 15px;color:var(--primary);font-size:var(--type-lg);font-weight:500;line-height:1.3}
-.article h3{margin:32px 0 12px;color:var(--primary);font-size:var(--type-hg);font-weight:500;line-height:1.35}
-.article p{margin:0 0 18px}
-
-.button,.outline-button{font-size:var(--type-sm);font-weight:500;line-height:1.4}
-.site-footer{font-weight:400;line-height:1.55}
-.site-footer .footer-contact,.site-footer .footer-nav{font-size:15px}
+/* ---------- Tlačítka a patička ---------- */
+#page .button,#page .outline-button{font-size:var(--font-md);font-weight:500;line-height:1.5}
+.site-footer{font-weight:400;line-height:1.5}
+.site-footer .footer-contact,.site-footer .footer-nav{font-size:var(--font-sm)}
 .site-footer .footer-nav a{font-weight:400}
-.site-footer .footer-legal,.site-footer .footer-credit{font-size:12px;line-height:1.45}
+.site-footer .footer-legal,.site-footer .footer-credit{font-size:var(--font-xs);line-height:1.5}
 
-@media(max-width:1000px){
-  .home-accommodation h1,.home-category-copy h2,.tips-archive .archive-heading h1{font-size:var(--type-xl)}
+/* Breakpoints of the original theme: 1600 / 1200 / 800 / 440 */
+@media(max-width:1600px){
+  #page .lodgings-hero h1,#page .detail-hero-title h1{font-size:var(--font-xl)}
+  #page .cabin-detail-page .detail-intro h1{font-size:var(--font-lg)}
+}
+@media(max-width:1200px){
+  #page .home-accommodation h1,#page .home-category-copy h2{font-size:var(--font-xl)}
+  #page .lodgings-hero h1,#page .detail-hero-title h1{font-size:var(--font-lg);line-height:1.3}
 }
 @media(max-width:800px){
-  .site-header .desktop-nav{font-size:14px}
-  .home-accommodation h1,.home-category-copy h2{font-size:var(--type-lg)}
-  .home-review p,.home-category-copy p{font-size:18px}
-  .lodgings-hero h1,.detail-hero-title h1,.article>h1,.article h1{font-size:var(--type-lg)}
-  .tips-archive .archive-heading{padding:64px 0 36px}
-  .tips-archive .archive-heading h1{font-size:42px}
-  .article{font-size:18px}
-  .article h2{font-size:var(--type-hg)}
-  .article h3{font-size:var(--type-md)}
+  #page .home-accommodation h1,#page .home-category-copy h2{font-size:var(--font-lg)}
+  #page .tips-archive .archive-heading{padding:64px 0 36px}
+  #page .tips-archive .archive-heading h1,#page .article>h1,#page .article h1{font-size:var(--font-lg);line-height:1.3}
+  #page .cabin-detail-page .detail-intro h1{line-height:1.3}
+  #page .detail-hero-title p{font-size:var(--font-md)}
   .cabin-detail-page .detail-page,.cabin-detail-page .detail-page>*{min-width:0}
   .cabin-detail-page .detail-intro{overflow:hidden}
-  .cabin-detail-page .detail-intro h1{font-size:32px;line-height:1.25}
-  .cabin-detail-page .detail-intro>p{overflow-wrap:anywhere;font-size:17px;line-height:1.6}
+  .cabin-detail-page .detail-intro>p{overflow-wrap:anywhere}
   .cabin-detail-page .detail-actions{flex-wrap:wrap;gap:12px}
   .cabin-detail-page .availability-section,.cabin-detail-page .availability-placeholder{width:100%;min-width:0;overflow:hidden}
   .cabin-detail-page .calendar-head{gap:8px;font-size:13px}
@@ -105,6 +120,9 @@ strong,b{font-weight:600}
   .cabin-detail-page .calendar-grid{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));font-size:13px}
   .cabin-detail-page .calendar-grid>*{min-width:0;padding:8px 2px}
   .cabin-detail-page .calendar-legend{font-size:13px}
+}
+@media(max-width:440px){
+  #page .lodgings-hero h1,#page .detail-hero-title h1{font-size:var(--font-hg)}
 }
 
 /* Header: same as the old WordPress theme (navalachy/assets/style.less, .site-header).
