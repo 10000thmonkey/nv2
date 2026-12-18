@@ -68,7 +68,7 @@ Proměnné prostředí (Vercel → Settings → Environment Variables; hodnoty n
 | `TERMS_VERSION` | verze obchodních podmínek |
 | `RESEND_API_KEY` | odesílání e-mailů přes Resend (doména navalachy.cz musí být v Resendu ověřená) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | volitelně jiný SMTP server místo Resendu |
-| `MAIL_FROM`, `OWNER_EMAIL` | odesílatel (výchozí `Na Valachy <info@navalachy.cz>`) a adresa pro upozornění (výchozí info@navalachy.cz) |
+| `MAIL_FROM`, `OWNER_EMAIL` | odesílatel (výchozí `Na Valachy <rezervace@navalachy.cz>`, odpovědi jdou na info@navalachy.cz; nesmí být stejný jako `OWNER_EMAIL`, jinak Gmail zprávu nedá do doručené pošty) a adresa pro upozornění (výchozí info@navalachy.cz) |
 | `PG_POOL_MAX` | volitelné, výchozí 3 spojení na instanci |
 | `MEDIA_BASE_URL` | volitelné; jinak se adresa Blobu odvodí z tokenu |
 

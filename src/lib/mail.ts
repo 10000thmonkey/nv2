@@ -4,7 +4,10 @@ function escape(value: unknown): string {
   return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] || c)
 }
 
-const mailFrom = () => process.env.MAIL_FROM || 'Na Valachy <info@navalachy.cz>'
+// The sender must differ from OWNER_EMAIL: Gmail files mail "from yourself" (a Send-as alias)
+// under All Mail instead of the inbox. Replies still go to info@navalachy.cz.
+const mailFrom = () => process.env.MAIL_FROM || 'Na Valachy <rezervace@navalachy.cz>'
+const replyTo = () => process.env.MAIL_REPLY_TO || 'info@navalachy.cz'
 const ownerEmail = () => process.env.OWNER_EMAIL || 'info@navalachy.cz'
 
 // Resend (RESEND_API_KEY) is used through its SMTP interface, so no extra SDK is needed.
@@ -15,10 +18,10 @@ function createTransport() {
     return nodemailer.createTransport({
       host: process.env.SMTP_HOST, port, secure: port === 465,
       auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASSWORD } : undefined,
-    })
+    }, { replyTo: replyTo() })
   }
   if (process.env.RESEND_API_KEY) {
-    return nodemailer.createTransport({ host: 'smtp.resend.com', port: 465, secure: true, auth: { user: 'resend', pass: process.env.RESEND_API_KEY } })
+    return nodemailer.createTransport({ host: 'smtp.resend.com', port: 465, secure: true, auth: { user: 'resend', pass: process.env.RESEND_API_KEY } }, { replyTo: replyTo() })
   }
   throw new Error('Odesílání e-mailů není nastaveno (chybí RESEND_API_KEY nebo SMTP_HOST)')
 }
