@@ -1,4 +1,5 @@
 'use client'
+import { createPortal } from 'react-dom'
 import { useEffect, useState } from 'react'
 
 // Same layout as the old theme's #accomodation-modal-pricing.
@@ -12,7 +13,8 @@ export default function PricingModal({ summer, winter, singlePrice, other }: { s
   }, [open])
   return <>
     <button className="detail-modal-trigger" onClick={() => setOpen(true)}>Ceník <i className="nvicon nvicon-arrow-right" /></button>
-    {open && <div className="pricing-modal" role="dialog" aria-modal="true" aria-labelledby="pricing-modal-title" onClick={(event) => { if (event.target === event.currentTarget) setOpen(false) }}>
+    {open && createPortal(
+<div className="pricing-modal" role="dialog" aria-modal="true" aria-labelledby="pricing-modal-title" onClick={(event) => { if (event.target === event.currentTarget) setOpen(false) }}>
       <div className="pricing-modal-dialog">
         <header><h2 id="pricing-modal-title">Ceník</h2><button className="pricing-modal-close" onClick={() => setOpen(false)} aria-label="Zavřít">×</button></header>
         <article>
@@ -31,6 +33,7 @@ export default function PricingModal({ summer, winter, singlePrice, other }: { s
           </div>
         </article>
       </div>
-    </div>}
+    </div>,
+      document.getElementById('page') || document.body)}
   </>
 }

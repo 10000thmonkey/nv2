@@ -1,4 +1,5 @@
 'use client'
+import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
 import { NvIcon } from '../../NvIcon'
 
@@ -24,7 +25,8 @@ export default function CabinDetailModal({ title, intro, heroImage, sections, li
   }
   return <>
     <button className="detail-modal-trigger" onClick={() => setOpen(true)}>Detail ubytování <i className="nvicon nvicon-arrow-right" /></button>
-    {open && <div className="cabin-detail-modal" role="dialog" aria-modal="true" aria-label={`Detail ubytování ${title}`}>
+    {open && createPortal(
+<div className="cabin-detail-modal" role="dialog" aria-modal="true" aria-label={`Detail ubytování ${title}`}>
       <div className="cdm-dialog">
         <button className="cdm-close" onClick={() => setOpen(false)} aria-label="Zavřít">×</button>
         <article className="cdm-body">
@@ -51,6 +53,7 @@ export default function CabinDetailModal({ title, intro, heroImage, sections, li
         </article>
       </div>
       {lightbox !== null && <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label={`Fotografie ${lightbox + 1} z ${lightboxImages.length}`} onClick={() => setLightbox(null)}><button className="photo-lightbox-close" aria-label="Zavřít" onClick={() => setLightbox(null)}>×</button><button className="photo-lightbox-arrow photo-lightbox-prev" aria-label="Předchozí fotografie" onClick={(event) => { event.stopPropagation(); setLightbox((lightbox - 1 + lightboxImages.length) % lightboxImages.length) }}>‹</button><img src={lightboxImages[lightbox]} alt={`${title} – fotografie ${lightbox + 1}`} onClick={(event) => event.stopPropagation()} /><button className="photo-lightbox-arrow photo-lightbox-next" aria-label="Další fotografie" onClick={(event) => { event.stopPropagation(); setLightbox((lightbox + 1) % lightboxImages.length) }}>›</button></div>}
-    </div>}
+    </div>,
+      document.getElementById('page') || document.body)}
   </>
 }
