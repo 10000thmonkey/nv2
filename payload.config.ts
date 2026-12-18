@@ -1,6 +1,8 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { buildConfig, type CollectionConfig, type Access } from 'payload'
 import path from 'node:path'
+import { blobToken } from './src/lib/blob'
 
 const owner: Access = ({ req }) => (req.user as { role?: string } | null)?.role === 'owner'
 const staff: Access = ({ req }) => Boolean(req.user)
@@ -20,6 +22,7 @@ const Media: CollectionConfig = {
   labels: { singular: 'Soubor', plural: 'Fotografie a soubory' },
   admin: { useAsTitle: 'alt', group: 'Obsah' },
   access: { read: () => true, create: staff, update: staff, delete: owner },
+  // Local dev stores files here; on Vercel (BLOB_READ_WRITE_TOKEN set) the Blob storage plugin replaces it.
   upload: { staticDir: path.resolve(process.cwd(), 'public/media/uploads'), mimeTypes: ['image/*'] },
   fields: [{ name: 'alt', type: 'text', required: true }],
 }
@@ -105,8 +108,21 @@ export default buildConfig({
   },
   collections: [Users, Media, Content, Cabins, CalendarSources],
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || 'postgres://navalachy:change-me@localhost:5432/navalachy' },
+    pool: {
+      connectionString: process.env.DATABASE_URL || 'postgres://navalachy:change-me@localhost:5432/navalachy',
+      max: Number(process.env.PG_POOL_MAX) || 3,
+      idleTimeoutMillis: 5_000,
+      connectionTimeoutMillis: 10_000,
+    },
     push: false,
   }),
+  plugins: [
+    vercelBlobStorage({
+      enabled: Boolean(blobToken()),
+      token: blobToken(),
+      // Serve files straight from the public Blob URL instead of proxying through /api/media/file.
+      collections: { media: { disablePayloadAccessControl: true } },
+    }),
+  ],
   typescript: { outputFile: path.resolve(process.cwd(), 'src/payload-types.ts') },
 })
