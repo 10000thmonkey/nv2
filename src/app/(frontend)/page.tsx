@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getContent, imageUrl, type ContentItem } from '@/lib/content'
 import HomeSlider from './HomeSlider'
+import { homepageReviewIds, reviewCabinSlug } from '@/data/legacy-reviews'
 
 const fallbackCabins = [
   { title: 'Horská chata Azzy', slug: 'horska-chata-azzy', image: '/media/WhatsApp-Image-2022-09-12-at-5.12.24-PM.webp', address: 'Královec, Valašské Klobouky' },
@@ -24,15 +25,6 @@ const experienceCards = [
 
 const fallbackReview: ContentItem = { legacyId: -1, kind: 'reviews', title: 'Alexandra', slug: 'alexandra', excerpt: 'Úžasný pobyt v malebné krajině Bílých Karpat, ubytování i domluva parádní.', html: '', featuredImage: null, terms: [], meta: { homepage: '1', source: 'Airbnb' } }
 
-// Which cabin each homepage review belongs to on the old site (Pods
-// relationship, partly missing from the imported content). Keyed by legacy ID.
-const AZZY = 'horska-chata-azzy', DREVENICE = 'drevenice-u-azzyho', AZZYNKA = 'utulna-chata-azzynka'
-const reviewCabinSlug: Record<number, string> = {
-  2095: AZZY, 2098: AZZY, 2125: AZZY, 2127: AZZY, 2128: AZZY, 2129: AZZY, 2131: AZZY, 2133: AZZY, 2135: AZZY, 2137: AZZY, 2140: AZZY,
-  2114: DREVENICE, 2116: DREVENICE, 2122: DREVENICE, 2123: DREVENICE,
-  1939: AZZYNKA, 1941: AZZYNKA, 1945: AZZYNKA, 1947: AZZYNKA, 1949: AZZYNKA, 2100: AZZYNKA, 2108: AZZYNKA,
-}
-
 export const dynamic = 'force-dynamic'
 
 async function loadHomepageContent() {
@@ -50,14 +42,14 @@ export default async function Home() {
     const cabin = cabins.find((item) => item.slug === fallback.slug)
     return cabin ? { ...fallback, title: cabin.title, image: imageUrl(cabin.featuredImage) || fallback.image, address: cabin.meta.address || fallback.address } : fallback
   })
-  // Same order as the old site (Pods lists reviews by title) and the same
-  // link to the cabin each review belongs to.
-  const displayedReviews = reviews.filter((review) => review.meta.homepage === '1').sort((a, b) => a.title.localeCompare(b.title, 'cs'))
+  // Same reviews and order as the old site; fall back to the homepage flag.
+  const reviewById = new Map(reviews.map((review) => [review.legacyId, review]))
+  const legacyReviews = homepageReviewIds.map((id) => reviewById.get(id)).filter((review): review is ContentItem => Boolean(review))
+  const displayedReviews = legacyReviews.length ? legacyReviews : reviews.filter((review) => review.meta.homepage === '1').sort((a, b) => a.title.localeCompare(b.title, 'cs'))
   const cabinForReview = (review: ContentItem) => {
     const slug = reviewCabinSlug[review.legacyId]
-    const cabin = cabins.find((item) => (item.meta.reviews || '').split(',').includes(String(review.legacyId)))
-      || cabins.find((item) => item.slug === slug)
-      || (slug ? displayedCabins.find((item) => item.slug === slug) : undefined)
+    const cabin = (slug ? displayedCabins.find((item) => item.slug === slug) : undefined)
+      || cabins.find((item) => (item.meta.reviews || '').split(',').includes(String(review.legacyId)))
     return cabin ? { title: cabin.title, href: `/ubytovani/${cabin.slug}/` } : { title: 'Ubytování Na Valachy', href: '/ubytovani/' }
   }
   const reviewItems = displayedReviews.length ? displayedReviews : [fallbackReview]

@@ -7,6 +7,7 @@ import CabinGallery from './CabinGallery'
 import CabinDetailModal from './CabinDetailModal'
 import { roomGalleries } from '@/data/room-galleries'
 import { cabinGalleries } from '@/data/cabin-galleries'
+import { cabinReviewIds } from '@/data/legacy-reviews'
 import PricingModal from './PricingModal'
 import HostInfo from './HostInfo'
 import AvailabilityCalendar from './AvailabilityCalendar'
@@ -45,7 +46,8 @@ export default async function Cabin({ params }: { params: Promise<{ slug: string
   const allReviews = await getContent('reviews')
   const allTips = await getContent('tips')
   const reviewById = new Map(allReviews.map((review) => [String(review.legacyId), review]))
-  const linkedReviewIds = String(cabin.meta.reviews || '').split(',').map((id) => id.trim()).filter(Boolean)
+  const legacyIds = cabinReviewIds[cabin.slug]?.map(String)
+  const linkedReviewIds = legacyIds?.length ? legacyIds : String(cabin.meta.reviews || '').split(',').map((id) => id.trim()).filter(Boolean)
   const reviews = linkedReviewIds.length
     ? linkedReviewIds.map((id) => reviewById.get(id)).filter((review): review is NonNullable<typeof review> => Boolean(review))
     : allReviews.filter((review) => Object.values(review.meta).some((value) => String(value) === String(cabin.legacyId)))
