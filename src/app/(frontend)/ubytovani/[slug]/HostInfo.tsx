@@ -1,6 +1,28 @@
 'use client'
 import { useState } from 'react'
-export default function HostInfo({ name = 'Ubytování Azzy', email = 'chataazzy@seznam.cz', phone = '' , selfCheckin, checkin, checkout }: { name?: string; email?: string; phone?: string; selfCheckin?: string; checkin?: string; checkout?: string }) {
+
+// Same as the old theme's host box ("box info") on the cabin page.
+export default function HostInfo({ name = 'Ubytování Azzy', email = 'chataazzy@seznam.cz', phone = '+420 739 697 283', photo = '/media/Screenshot-from-2023-01-04-04-21-57.webp', selfCheckin, checkin, checkout }: { name?: string; email?: string; phone?: string; photo?: string; selfCheckin?: string; checkin?: string; checkout?: string }) {
   const [showPhone, setShowPhone] = useState(false)
-  return <section className="host-info"><div className="host-contact"><div className="host-avatar"><img src="/media/logo-azzy@2x.ico" alt="Ubytování Azzy" /></div><div><h3>{name}</h3><div className="host-links"><button onClick={() => setShowPhone(true)}>⌕ {showPhone ? phone || '+420 739 697 283' : 'Zobrazit'}</button><a href={`mailto:${email}`}>✉ {email}</a></div><a className="quick-question" href={`mailto:${email}?subject=Rychlý dotaz`}>Rychlý dotaz ✎</a></div></div><div><h3>Důležité informace</h3><div className="important-list">{selfCheckin && <span>▣ Self check-in</span>}{checkin && <span>↘ Check-in: {checkin}</span>}{checkout && <span>↗ Check-out: {checkout}</span>}</div></div></section>
+  return <section className="host-box">
+    <div className="host-box-host">
+      <div className="host-box-avatar"><img src={photo} alt={name} /></div>
+      <div className="host-box-col">
+        <h3>{name}</h3>
+        <div className="host-box-icons">
+          <div><i className="nvicon nvicon-phone" />{showPhone ? <span>{phone}</span> : <button onClick={() => setShowPhone(true)}>Zobrazit</button>}</div>
+          <div><i className="nvicon nvicon-email" /><a href={`mailto:${email}`}>{email}</a></div>
+        </div>
+        <a className="host-box-button" href={`mailto:${email}?subject=Rychl%C3%BD%20dotaz`}>Rychlý dotaz <i className="nvicon nvicon-write" /></a>
+      </div>
+    </div>
+    <div className="host-box-col">
+      <h3>Důležité informace</h3>
+      <div className="host-box-icons">
+        {selfCheckin && selfCheckin !== '0' && <div><i className="nvicon nvicon-locker" />Self check-in</div>}
+        {checkin && <div><i className="nvicon nvicon-in" />Check-in: {checkin}</div>}
+        {checkout && <div><i className="nvicon nvicon-out" />Check-out: {checkout}</div>}
+      </div>
+    </div>
+  </section>
 }

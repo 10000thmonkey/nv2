@@ -84,3 +84,22 @@
   .cdm-prev,.cdm-next{pointer-events:none;font-size:18px}
 }
 @media(max-width:440px){.cdm-intro,.cdm-details{padding:15px}}
+
+/* Host box: same as the old theme's .box.info on the cabin page */
+.cabin-detail-page .host-box{display:grid;grid-template-columns:1fr 1fr;gap:50px;width:828px;max-width:100%;justify-self:center;grid-column:1;margin:0;padding:50px;border-radius:50px;background:rgb(255 255 255 / 93%);box-shadow:0 4px 7px -5px rgb(0 0 0 / 5%),0 5px 30px rgb(0 0 0 / 5%);color:var(--copy-color,#878787);font-size:18px;line-height:1.5}
+.cabin-detail-page .host-box-host{display:flex;gap:30px}
+.cabin-detail-page .host-box-avatar{flex:none;width:100px;height:100px;overflow:hidden;border-radius:50%}
+.cabin-detail-page .host-box-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.cabin-detail-page .host-box-col{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:22px}
+#page .cabin-detail-page .host-box h3{margin:5px 0;color:var(--primary);font-size:18px;font-weight:500;line-height:1.5}
+.cabin-detail-page .host-box-icons{display:flex;flex-direction:column;gap:8px;color:var(--primary);font-size:15px;line-height:25px}
+.cabin-detail-page .host-box-icons>div{display:flex;align-items:center;gap:10px}
+.cabin-detail-page .host-box-icons .nvicon{flex:none;width:25px;height:25px;padding:5px;font-size:15px;line-height:15px;text-align:center}
+.cabin-detail-page .host-box-icons a,.cabin-detail-page .host-box-icons button{padding:0;border:0;background:none;color:var(--primary);font:inherit;text-decoration:none;cursor:pointer}
+.cabin-detail-page .host-box-icons button{font-weight:500}
+.cabin-detail-page .host-box-icons button:hover{text-decoration:underline;text-underline-offset:3px}
+.cabin-detail-page .host-box-button{display:inline-flex;align-items:center;gap:15px;padding:10px 20px;border-radius:20px;background:rgb(255 241 237);color:var(--secondary);font-size:15px;font-weight:500;line-height:1.5;text-decoration:none}
+.cabin-detail-page .host-box-button .nvicon{font-size:15px}
+@media(max-width:1200px){.cabin-detail-page .host-box{padding:30px}}
+@media(max-width:800px){.cabin-detail-page .host-box{grid-template-columns:1fr;gap:30px;padding:22px}.cabin-detail-page .host-box-host{gap:22px}}
+@media(max-width:440px){.cabin-detail-page .host-box{padding:15px}.cabin-detail-page .host-box-host{flex-direction:column}}
