@@ -1,4 +1,4 @@
-@font-face{font-family:Poppins;src:url('/media/Poppins-Regular.ttf')}@font-face{font-family:Poppins;src:url('/media/Poppins-Bold.ttf');font-weight:700}
+@font-face{font-family:Poppins;src:url('/media/Poppins-Regular.ttf')}@font-face{font-family:Poppins;src:url('/fonts/Poppins-SemiBold.ttf');font-weight:600}@font-face{font-family:Poppins;src:url('/media/Poppins-Bold.ttf');font-weight:700}
 @font-face{font-family:nvicons;src:url('/media/nvicons/nvicons.ttf') format('truetype'),url('/media/nvicons/nvicons.woff') format('woff');font-weight:400;font-style:normal;font-display:block}
 .nvicon{font-family:nvicons!important;font-style:normal;font-weight:400;line-height:1;-webkit-font-smoothing:antialiased}
 .nvicon:before{display:inline-block}

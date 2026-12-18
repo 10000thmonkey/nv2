@@ -41,7 +41,13 @@ export default async function Home() {
     const cabin = cabins.find((item) => item.slug === fallback.slug)
     return cabin ? { ...fallback, title: cabin.title, image: imageUrl(cabin.featuredImage) || fallback.image, address: cabin.meta.address || fallback.address } : fallback
   })
-  const displayedReviews = reviews.filter((review) => review.meta.homepage === '1').slice(0, 14)
+  // Same order as the old site (Pods lists reviews by title) and the same
+  // link to the cabin each review belongs to.
+  const displayedReviews = reviews.filter((review) => review.meta.homepage === '1').sort((a, b) => a.title.localeCompare(b.title, 'cs'))
+  const cabinForReview = (review: ContentItem) => {
+    const cabin = cabins.find((item) => (item.meta.reviews || '').split(',').includes(String(review.legacyId)))
+    return cabin ? { title: cabin.title, href: `/ubytovani/${cabin.slug}/` } : { title: 'Ubytování Na Valachy', href: '/ubytovani/' }
+  }
   const reviewItems = displayedReviews.length ? displayedReviews : [fallbackReview]
 
   return <main className="home-page">
@@ -58,7 +64,8 @@ export default async function Home() {
     <section className="home-testimonials">
       <HomeSlider controls className="home-review-slider">{reviewItems.map((review) => {
         const text = review.meta.text || review.excerpt || review.html.replace(/<[^>]*>/g, '').slice(0, 480)
-        return <article className="home-review" key={review.legacyId}><p>„{text}“</p><footer><span>{review.title}</span><small>{review.meta.source || 'Airbnb'}</small><Link href="/ubytovani/">Ubytování Na Valachy</Link></footer></article>
+        const cabin = cabinForReview(review)
+        return <article className="home-review" key={review.legacyId}><p>"{text}"</p><footer><span>{review.title}</span><small>{review.meta.source || 'Airbnb'}</small><Link href={cabin.href}>{cabin.title}</Link></footer></article>
       })}</HomeSlider>
     </section>
 
