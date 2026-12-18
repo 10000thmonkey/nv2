@@ -15,6 +15,8 @@ import ReviewsSection from './ReviewsSection'
 import InquiryForm from './InquiryForm'
 import { BasicIcon } from '../../NvIcon'
 import sharp from 'sharp'
+import type { Metadata } from 'next'
+import { absoluteUrl, breadcrumbs, geo, jsonLd, pageMetadata, plainText } from '@/lib/site'
 import path from 'node:path'
 
 const orientationCache = new Map<string, 'portrait' | 'landscape'>()
@@ -33,6 +35,21 @@ async function getOrientations(images: string[]) {
     }
   }))
   return result
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const cabin = (await getContent('accomodation', slug).catch(() => []))[0]
+  if (!cabin) return {}
+  const place = cabin.meta.address ? ` – ${cabin.meta.address}` : ''
+  const capacity = cabin.meta.capacity ? ` Až pro ${cabin.meta.capacity} osob.` : ''
+  return pageMetadata({
+    title: `${cabin.title}${place}`,
+    description: `${plainText(cabin.meta.desc_short || cabin.excerpt || cabin.meta.desc_long || cabin.html, 150 - capacity.length)}${capacity}`,
+    path: `/ubytovani/${slug}`,
+    image: imageUrl(cabin.meta.photo) || imageUrl(cabin.featuredImage),
+    imageAlt: cabin.title,
+  })
 }
 
 export default async function Cabin({ params }: { params: Promise<{ slug: string }> }) {
@@ -77,7 +94,49 @@ export default async function Cabin({ params }: { params: Promise<{ slug: string
   const orientations = await getOrientations(lightboxImages)
   const nearbyTipTitles = ['Přírodní rezervace Ploščiny', 'Přírodní rezervace Ščúrnica', 'Naučná stezka Královec']
   const nearbyTips = nearbyTipTitles.map((title) => allTips.find((tip) => tip.title === title)).filter((tip): tip is NonNullable<typeof tip> => Boolean(tip))
+  const ratings = reviewCards.map((review) => review.rating).filter((rating) => rating > 0 && rating <= 5)
+  const address = cabin.meta.address || ''
+  const structured = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LodgingBusiness',
+        '@id': absoluteUrl(`/ubytovani/${slug}#lodging`),
+        name: cabin.title,
+        description: plainText(cabin.meta.desc_short || cabin.excerpt || cabin.meta.desc_long || cabin.html, 500),
+        url: absoluteUrl(`/ubytovani/${slug}`),
+        image: [heroImage, ...gallery].filter((value): value is string => Boolean(value)).slice(0, 8).map(absoluteUrl),
+        telephone: '+420739697283',
+        email: 'info@navalachy.cz',
+        address: { '@type': 'PostalAddress', streetAddress: address.split(',')[0]?.trim() || undefined, addressLocality: address.split(',').pop()?.trim() || 'Valašské Klobouky', addressRegion: 'Zlínský kraj', addressCountry: 'CZ' },
+        ...(geo(cabin.meta.gps) ? { geo: geo(cabin.meta.gps) } : {}),
+        ...(price.nightly ? { priceRange: `od ${price.nightly.toLocaleString('cs-CZ')} Kč / noc` } : {}),
+        currenciesAccepted: 'CZK',
+        ...(cabin.meta.checkin ? { checkinTime: cabin.meta.checkin } : {}),
+        ...(cabin.meta.checkout ? { checkoutTime: cabin.meta.checkout } : {}),
+        petsAllowed: cabin.meta.pets === '1',
+        ...(Number(cabin.meta.capacity) ? { maximumAttendeeCapacity: Number(cabin.meta.capacity) } : {}),
+        ...(Number(cabin.meta.bedroom) ? { numberOfRooms: Number(cabin.meta.bedroom) } : {}),
+        amenityFeature: [
+          ...(cabin.meta.wifi === '1' ? ['Wi-fi'] : []),
+          ...(cabin.meta.parking === '1' ? ['Parkování na pozemku'] : []),
+          ...[...new Set(detailSections.flatMap((section) => section.features))],
+        ].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+        containedInPlace: { '@type': 'Place', name: 'Bílé Karpaty' },
+        ...(ratings.length ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: Number((ratings.reduce((sum, value) => sum + value, 0) / ratings.length).toFixed(1)), reviewCount: ratings.length, bestRating: 5, worstRating: 1 } } : {}),
+        ...(reviewCards.length ? { review: reviewCards.slice(0, 10).map((review) => ({
+          '@type': 'Review',
+          author: { '@type': 'Person', name: review.title },
+          reviewBody: plainText(review.html || review.text, 1000),
+          ...(review.rating > 0 ? { reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5, worstRating: 1 } } : {}),
+          publisher: { '@type': 'Organization', name: review.source },
+        })) } : {}),
+      },
+      breadcrumbs([['Na Valachy', '/'], ['Ubytování', '/ubytovani'], [cabin.title, `/ubytovani/${slug}`]]),
+    ],
+  }
   return <article className="cabin-detail-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(structured)} />
     <CabinGallery images={gallery} lightboxImages={lightboxImages} orientations={orientations} title={cabin.title} />
     <div className="detail-page wrap-wide">
       <section className="detail-intro box"><div><h1>{cabin.title}</h1><a className="secondary-text" href="#address">{cabin.meta.address}</a></div><p>{cabin.meta.desc_short || cabin.excerpt}</p><div className="amenities"><span><BasicIcon name="group" />{cabin.meta.capacity} osob</span><span><BasicIcon name="beds" />{cabin.meta.bedroom} ložnice</span>{cabin.meta.wifi === '1' && <span><BasicIcon name="wifi" />Wi-fi</span>}{cabin.meta.pets === '1' && <span><BasicIcon name="pets" />Pejsci vítáni</span>}{cabin.meta.parties === '1' && <span><BasicIcon name="party" />Vhodné pro večírky</span>}{cabin.meta.parking === '1' && <span><BasicIcon name="parking" />Parkování na pozemku</span>}</div><div className="detail-actions"><PricingModal summer={cabin.meta.cena_sezona_noc || String(price.nightly)} winter={cabin.meta.cena_mimosezona_noc || cabin.meta.cena_sezona_noc || String(price.nightly)} singlePrice={cabin.legacyId === 171} other={sanitizeHtml(cabin.meta.cena_other || '')} /><CabinDetailModal title={cabin.title} intro={sanitizeHtml(cabin.meta.desc_long || cabin.html)} heroImage={heroImage} sections={detailSections} lightboxImages={lightboxImages} orientations={orientations} /></div></section>
@@ -87,6 +146,6 @@ export default async function Cabin({ params }: { params: Promise<{ slug: string
       <HostInfo selfCheckin={cabin.meta.self_checkin} checkin={cabin.meta.checkin} checkout={cabin.meta.checkout} />
       <section className="address-section" id="address"><h2>Adresa</h2><p>{cabin.meta.address}</p><iframe src={`https://www.google.com/maps?q=${encodeURIComponent(cabin.meta.address || cabin.title)}&output=embed`} title={`Mapa – ${cabin.title}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></section>
     </div>
-    {nearbyTips.length > 0 && <section className="nearby-tips"><div className="nearby-tips-inner"><header><h2>Tipy na výlet v okolí</h2><div><span>♙ Kolo</span><span>♟ Na běžky</span><span>♟ Procházka</span><span>♟ S dětmi</span></div></header><div className="nearby-tips-grid">{nearbyTips.map((tip) => <Link href={`/tipy/${tip.slug}/`} className="nearby-tip-card" key={tip.slug}><img src={imageUrl(tip.featuredImage)} alt="" /><div><h3>{tip.title}</h3><p>{tip.meta.address || tip.meta.location || 'Valašské Klobouky'}</p><span><i className="nvicon nvicon-prochazka" /> <i className="nvicon nvicon-s-detmi" /></span></div></Link>)}</div></div></section>}
+    {nearbyTips.length > 0 && <section className="nearby-tips"><div className="nearby-tips-inner"><header><h2>Tipy na výlet v okolí</h2><div><span>♙ Kolo</span><span>♟ Na běžky</span><span>♟ Procházka</span><span>♟ S dětmi</span></div></header><div className="nearby-tips-grid">{nearbyTips.map((tip) => <Link href={`/tipy/${tip.slug}`} className="nearby-tip-card" key={tip.slug}><img src={imageUrl(tip.featuredImage)} alt={tip.title} loading="lazy" /><div><h3>{tip.title}</h3><p>{tip.meta.address || tip.meta.location || 'Valašské Klobouky'}</p><span><i className="nvicon nvicon-prochazka" /> <i className="nvicon nvicon-s-detmi" /></span></div></Link>)}</div></div></section>}
   </article>
 }
