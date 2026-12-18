@@ -7,6 +7,7 @@ import './lodgings.css'
 import './footer.css'
 import './detail.css'
 import './typography.css'
+import './photo-lightbox.css'
 import Header from './Header'
 import { DEFAULT_DESCRIPTION, DEFAULT_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site'
 

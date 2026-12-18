@@ -162,3 +162,17 @@
 .cabin-detail-page .inquiry-form-error{margin:0;color:#a32d22;font-size:14px}
 .cabin-detail-page .inquiry-form-done{margin:0;padding:18px 22px;border-radius:14px;background:#fff0e9;color:var(--primary);font-size:16px}
 @media(max-width:800px){.cabin-detail-page .inquiry-form-box{padding:28px 22px;border-radius:28px}.cabin-detail-page .inquiry-form-box form{grid-template-columns:1fr}.cabin-detail-page .inquiry-form-box button{justify-self:stretch}}
+
+/* Opening and closing motion of every modal, as on the old site (framework.less, nv-modal):
+   the backdrop fades in 150 ms, the dialog scales from .9 (centered modals) or slides up
+   from 10 % (the full-width detail modal) in 300 ms, both cubic-bezier(.16,1,.3,1).
+   Components add .is-open one frame after mounting and keep the modal mounted while it closes
+   (useModalTransition in modal.ts). Below 800 px the centered dialogs only fade, like before. */
+.pricing-modal,.reviews-popup,.cabin-detail-modal{opacity:0;pointer-events:none;transition:opacity 150ms cubic-bezier(.16,1,.3,1)}
+.pricing-modal.is-open,.reviews-popup.is-open,.cabin-detail-modal.is-open{opacity:1;pointer-events:auto}
+.pricing-modal-dialog,.reviews-popup-dialog{transform:translate(-50%,-50%) scale(.9);transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.pricing-modal.is-open .pricing-modal-dialog,.reviews-popup.is-open .reviews-popup-dialog{transform:translate(-50%,-50%) scale(1)}
+.cdm-dialog{transform:translateY(10%);transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.cabin-detail-modal.is-open .cdm-dialog{transform:none}
+@media(max-width:800px){.pricing-modal-dialog,.reviews-popup-dialog,.pricing-modal.is-open .pricing-modal-dialog,.reviews-popup.is-open .reviews-popup-dialog{transform:none}}
+@media(prefers-reduced-motion:reduce){.pricing-modal,.reviews-popup,.cabin-detail-modal,.pricing-modal-dialog,.reviews-popup-dialog,.cdm-dialog{transition:none}}

@@ -1,0 +1,34 @@
+/* Photo popup (PhotoLightbox.tsx). Rendered into <body> through a portal; keep these rules
+   self-contained and prefixed nv-lightbox so no page or modal styles can reach it. */
+.nv-lightbox{position:fixed;inset:0;z-index:2147483000;display:block;width:100vw;height:100vh;height:100dvh;margin:0;padding:0;background:rgb(10 14 24 / 96%);color:#fff;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;isolation:isolate}
+.nv-lightbox *{box-sizing:border-box}
+/* Same motion as the old theme's nv-modal: backdrop fades 150 ms, content settles 300 ms. */
+.nv-lightbox{opacity:0;transition:opacity 150ms cubic-bezier(.16,1,.3,1)}
+.nv-lightbox.is-open{opacity:1}
+.nv-lightbox-figure{transform:scale(.9);transition:transform 300ms cubic-bezier(.16,1,.3,1)}
+.nv-lightbox.is-open .nv-lightbox-figure{transform:none}
+.nv-lightbox-figure img{animation:nv-lightbox-photo 300ms cubic-bezier(.16,1,.3,1)}
+@keyframes nv-lightbox-photo{from{opacity:0}to{opacity:1}}
+.nv-lightbox-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:56px 96px}
+.nv-lightbox-figure{display:flex;flex-direction:column;align-items:center;gap:12px;margin:0;max-width:100%;max-height:100%}
+.nv-lightbox-figure img{display:block;width:auto;height:auto;max-width:calc(100vw - 192px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:2px;box-shadow:0 12px 60px rgb(0 0 0 / 55%);user-select:none;-webkit-user-drag:none}
+.nv-lightbox-counter{font:400 14px/1.2 Poppins,Arial,sans-serif;letter-spacing:.04em;color:rgb(255 255 255 / 75%)}
+.nv-lightbox button{position:absolute;display:flex;align-items:center;justify-content:center;margin:0;border:0;padding:0;background:transparent;color:#fff;cursor:pointer;-webkit-appearance:none;appearance:none}
+.nv-lightbox button:focus{outline:none}
+.nv-lightbox button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nv-lightbox-arrow{top:50%;width:64px;height:64px;padding:16px!important;border-radius:50%;transform:translateY(-50%);filter:drop-shadow(0 1px 4px rgb(0 0 0 / 60%));opacity:.85;transition:opacity .2s,background-color .2s}
+.nv-lightbox-arrow:hover{opacity:1;background:rgb(255 255 255 / 12%)!important}
+.nv-lightbox-prev{left:20px}
+.nv-lightbox-next{right:20px}
+.nv-lightbox-close{top:16px;right:16px;width:52px;height:52px;padding:13px!important;border-radius:50%;opacity:.85;transition:opacity .2s,background-color .2s}
+.nv-lightbox-close:hover{opacity:1;background:rgb(255 255 255 / 12%)!important}
+@media(max-width:800px){
+  .nv-lightbox-stage{padding:64px 0 48px}
+  .nv-lightbox-figure img{max-width:100vw;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);border-radius:0}
+  .nv-lightbox-arrow{top:auto;bottom:4px;width:52px;height:52px;padding:13px!important;transform:none}
+  .nv-lightbox-prev{left:8px}
+  .nv-lightbox-next{right:8px}
+  .nv-lightbox-close{top:8px;right:8px;width:48px;height:48px;padding:12px!important}
+  .nv-lightbox-counter{position:absolute;left:0;right:0;bottom:20px;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.nv-lightbox,.nv-lightbox-figure{transition:none}.nv-lightbox-figure img{animation:none}}
